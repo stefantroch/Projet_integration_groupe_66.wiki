@@ -28,4 +28,8 @@ lancer le server backend :
 
 ## Déploiement de l'app sur le serveur de développement 
 
-A chaque push d'un développeur 
+A chaque push d'un développeur, le front, le back et la db sont déployés dans un container distinct sur le serveur de développement.
+
+- Un dockerfile permet de conteneuriser le frontend
+- Un dockerfile permet de conteneuriser le backend
+- Un docker compose lance les 2 dockerfile + un conteneur postgresql, il crée également un volume permettant de garder les données du conteneur postgresql.
