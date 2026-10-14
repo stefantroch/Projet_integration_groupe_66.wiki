@@ -68,71 +68,66 @@ sequenceDiagram
 2. **À chaque analyse** : même prétraitement sur la photo de l'utilisateur, calcul de sa signature, comparaison avec toutes les signatures stockées, score par espèce (somme pondérée des critères), renvoi des 3 meilleures.
 
 ## C. Base de données
-
 ```mermaid
 erDiagram
-    USER ||--o{ OBSERVATION : possede
-    USER ||--o{ ANALYSIS : lance
-    SPECIES ||--o{ OBSERVATION : "est observee dans"
-    SPECIES ||--o{ REFERENCE_PHOTO : "a pour reference"
-    ANALYSIS |o--o| OBSERVATION : "aboutit a"
-    USER ||--o{ USER_BADGE : obtient
-    BADGE ||--o{ USER_BADGE : "est obtenu"
-    USER {
-      uuid id PK
-      string email
-      string password_hash
+    Utilisateur ||--|| MotDePasse : "a pour"
+    Utilisateur ||--o{ AnimalDebloque : debloque
+    Animal ||--o{ AnimalDebloque : "est debloque par"
+    Animal ||--|{ PhotoReference : "a pour reference"
+    Utilisateur ||--o{ TropheeUtilisateur : obtient
+    Trophee ||--o{ TropheeUtilisateur : "est obtenu par"
+
+    MotDePasse {
+      int idUtilisateur PK, FK
+      string mdpHash
+    }
+    Utilisateur {
+      int idUtilisateur PK
       string pseudo
+      string email
+      timestamp dateCreation
       string role
-      datetime created_at
+      boolean actif
     }
-    SPECIES {
-      string id PK
-      string common_name
-      string scientific_name
-      string category
+    AnimalDebloque {
+      int idUtilisateur PK, FK
+      int idAnimal PK, FK
+      timestamp dateDeblocage
+      string photo
+      real scoreSimilarite
+      real latitude
+      real longitude
+    }
+    Animal {
+      int idAnimal PK
+      int numero
+      string nom
+      string nomScientifique
+      string famille
       text habitat
-      text diet
-      string conservation_status
-      text anecdote
-      string illustration_path
-      boolean archived
+      text alimentation
+      text description
+      string statutConservation
+      string imageFiche
+      boolean archive
     }
-    REFERENCE_PHOTO {
-      uuid id PK
-      string species_id FK
-      string path
+    PhotoReference {
+      int idPhotoReference PK
+      int idAnimal FK
+      string cheminPhoto
       bytea signature
     }
-    ANALYSIS {
-      uuid id PK
-      uuid user_id FK
-      string image_path
-      json top3
-      string source
-      string status
-      int duration_ms
+    Trophee {
+      int idTrophe PK
+      string nom
+      text description
+      string conditionObtention
+      string icone
     }
-    OBSERVATION {
-      uuid id PK
-      uuid user_id FK
-      string species_id FK
-      string photo_path
-      datetime observed_at
-      float latitude
-      float longitude
-      float similarity_score
-    }
-    BADGE {
-      uuid id PK
-      string name
-      json rule
-      string icon
-    }
-    USER_BADGE {
-      uuid user_id FK
-      uuid badge_id FK
-      datetime obtained_at
+    TropheeUtilisateur {
+      int idUtilisateur PK, FK
+      int idTrophe PK, FK
+      timestamp dateObtention
     }
 ```
 
