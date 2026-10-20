@@ -43,7 +43,7 @@ Nous avons passés beaucoup de temps a brainstormer.
 **Objectif :** que toute l'équipe puisse travailler (dépôt, Docker local, serveur, liste des espèces, inscription).
 
 ### A. Sprint Planning Meeting — *Responsable : Stéfan TROCH*
-- **Date, heure, durée, présents :** [à compléter]
+- **Date, heure, durée, présents :** 13 octobre 2026 14:00
 - **US choisies :** US01 (2), US02 (5), US14 (2), US05 (3), US03 (5) → **17 points**
 - **Déroulement :** le backlog a été entièrement repris avant ce sprint : 9 epics, 41 US rédigées au format de l'équipe, priorisées de 1 à 100 et estimées en story points. Les US ont été estimées en planning poker, avec la création de compte (US05 = 3 points) comme référence. Nous avons choisi des US de fondation, pour que chacun puisse ensuite travailler en parallèle.
 - **Points de désaccord :** l'estimation du moteur d'analyse d'image a fait débat. Nous avions d'abord prévu un moteur sans IA, mais l'équipe doutait de sa faisabilité dans les délais. Ce doute s'est confirmé pendant le sprint (voir la rétrospective).
@@ -67,8 +67,8 @@ Nous avons passés beaucoup de temps a brainstormer.
   - Nous avons pris de l'avance sur la reconnaissance d'image, la partie la plus risquée du projet.
 - **Problèmes rencontrés :**
   - **Déploiement :** difficultés à mettre en place l'hébergement sur Proxmox [préciser : accès aux VM, configuration réseau, Docker…]. Ce point a pris plus de temps que prévu.
-  - **Reconnaissance d'image :** développer un moteur de reconnaissance entièrement à partir de zéro s'est révélé irréaliste dans le temps imparti. Décision : partir d'un modèle d'IA existant et l'entraîner avec nos propres photos d'animaux.
-  - **Départ d'un membre :** Gildas KOCKEROLS a quitté le projet. L'équipe passe de 6 à 5 personnes.
+  - **Reconnaissance d'image :** développer un moteur de reconnaissance entièrement à partir de zéro s'est révélé irréaliste dans le temps imparti & nous n'avons clairement pas les compétences actuellement. Décision : partir d'un modèle d'IA existant et l'entraîner avec nos propres photos d'animaux. On a déjà une librairie de photo, on a entrainé le modèle, le modèle fonctionne, il reste la doc & l'architecture a fournir. 
+  - **Départ d'un membre :** Gildas KOCKEROLS a quitté le projet. L'équipe passe de 6 à 5 personnes. ( a confirmer car c'est possible que non)
 - **Ce qui doit changer, et comment :**
   - Revoir la vélocité à la baisse (environ 5/6 de la capacité prévue) et redistribuer les US et les rapports de Gildas.
   - Mettre à jour l'EPIC 4 et le cahier des charges pour le passage à un modèle d'IA.
