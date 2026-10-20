@@ -58,9 +58,9 @@ Nous avons passés beaucoup de temps a brainstormer.
 - **Avis du client :** [à compléter]
 - **Impact sur la suite :** la reconnaissance d'image reposera sur un modèle d'IA existant, entraîné avec nos propres données, plutôt que sur un moteur entièrement développé par l'équipe. L'EPIC 4 du backlog est à adapter en conséquence.
 
-### D. Sprint Retrospective — *Responsable : [remplaçant de Gildas KOCKEROLS]*
-- **Date, heure, durée, présents :** [à compléter]
-- **Vélocité prévue / réalisée :** 17 / [17 si US03 est terminée, sinon 12]. Le travail commencé en avance sur la reconnaissance d'image n'est pas compté ici : en Scrum, seules les US terminées comptent.
+### D. Sprint Retrospective — *Responsable : Troch Stéfan*
+- **Date, heure, durée, présents :** 15:45 Tous présents
+- **Vélocité prévue / réalisée :** 17/17. Le travail commencé en avance sur la reconnaissance d'image n'est pas compté ici : en Scrum, seules les US terminées comptent.
 - **Ce qui s'est bien passé :**
   - Toute l'équipe s'est impliquée, et les fondations du projet sont en place.
   - Le backlog, le GitHub Project et le wiki sont structurés et à jour.
