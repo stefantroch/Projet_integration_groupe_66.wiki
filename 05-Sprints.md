@@ -36,9 +36,8 @@ Nous avons passés beaucoup de temps a brainstormer.
 
 ---
 
-## Sprint 2 — 7 au 20 octobre 2026
 
-## Sprint 2 — 5 au 18 octobre 2026
+## Sprint 2 — 7 au 20 octobre 2026
 
 **Objectif :** que toute l'équipe puisse travailler (dépôt, Docker local, serveur, liste des espèces, inscription).
 
