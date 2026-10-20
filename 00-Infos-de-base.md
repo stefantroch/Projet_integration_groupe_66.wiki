@@ -19,7 +19,7 @@
 
 | | Lien |
 | --- | --- |
-| B. Résumé des activités | **[[À COMPLÉTER : lien vers le fichier Excel partagé]](https://ephec.sharepoint.com/:x:/r/sites/2026T3042Projetdintgration-G6-Animaux/_layouts/15/Doc.aspx?action=edit&sourcedoc=%7B20a5bdbf-9722-4165-9d2f-5beae64456cd%7D&wdExp=TEAMS-TREATMENT&web=1)** |
+| B. Résumé des activités | **[[Excel avec le résumé]](https://ephec.sharepoint.com/:x:/r/sites/2026T3042Projetdintgration-G6-Animaux/_layouts/15/Doc.aspx?action=edit&sourcedoc=%7B20a5bdbf-9722-4165-9d2f-5beae64456cd%7D&wdExp=TEAMS-TREATMENT&web=1)** |
 | C. Application | App mobile : **[Pas Dispo]** · Web app admin : **[Pas Dispo]** |
 | D. Gestionnaire de sources | https://github.com/stefantroch/Projet_integration_groupe_66 **[remplacer stefantroch/Projet_integration_groupe_66]** |
 | E. Gestionnaire de tâches | [https://github.com/orgs/OWNER/projects/N **[À COMPLÉTER]](https://github.com/users/stefantroch/projects/3/views/1)** |
