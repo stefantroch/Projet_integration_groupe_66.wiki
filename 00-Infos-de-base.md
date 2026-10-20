@@ -4,12 +4,12 @@
 
 | Membre | Rôle principal dans l'équipe |
 | --- | --- |
-| Stéfan TROCH | **[À COMPLÉTER]** |
-| Benjamin JUNION | **[À COMPLÉTER]** |
-| Grégory LY | **[À COMPLÉTER]** |
-| Gildas KOCKEROLS | **[À COMPLÉTER]** |
-| Gaspard MUNGUIA COCA | **[À COMPLÉTER]** |
-| Lucas DESBEEK | **[À COMPLÉTER]** |
+| Stéfan TROCH | **Product Owner / Scrum / Backend** |
+| Benjamin JUNION | **Frontend** |
+| Grégory LY | **Backend / R&D** |
+| Gildas KOCKEROLS | **Product OWner/ Frontend** |
+| Gaspard MUNGUIA COCA | **Admin / Reseau** |
+| Lucas DESBEEK | **Frontend / UI/UX** |
 
 **Nom du projet :** Animal Dex *(nom provisoire)*
 
@@ -19,8 +19,8 @@
 
 | | Lien |
 | --- | --- |
-| B. Résumé des activités | **[À COMPLÉTER : lien vers le fichier Excel partagé]** |
-| C. Application | App mobile : **[À COMPLÉTER : lien Expo / APK]** · Web app admin : **[À COMPLÉTER : URL]** |
+| B. Résumé des activités | **[[À COMPLÉTER : lien vers le fichier Excel partagé]](https://ephec.sharepoint.com/:x:/r/sites/2026T3042Projetdintgration-G6-Animaux/_layouts/15/Doc.aspx?action=edit&sourcedoc=%7B20a5bdbf-9722-4165-9d2f-5beae64456cd%7D&wdExp=TEAMS-TREATMENT&web=1)** |
+| C. Application | App mobile : **[Pas Dispo]** · Web app admin : **[Pas Dispo]** |
 | D. Gestionnaire de sources | https://github.com/stefantroch/Projet_integration_groupe_66 **[remplacer stefantroch/Projet_integration_groupe_66]** |
-| E. Gestionnaire de tâches | https://github.com/orgs/OWNER/projects/N **[À COMPLÉTER]** |
-| F. Gestionnaire de temps | **[À COMPLÉTER : fichier Excel de suivi des heures]** |
+| E. Gestionnaire de tâches | [https://github.com/orgs/OWNER/projects/N **[À COMPLÉTER]](https://github.com/users/stefantroch/projects/3/views/1)** |
+| F. Gestionnaire de temps | **N/A** |
