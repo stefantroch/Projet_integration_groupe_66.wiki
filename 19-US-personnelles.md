@@ -6,12 +6,12 @@ Chaque étudiant réalise **seul** une US (ou deux combinées) spécifique au pr
 
 | Étudiant | US perso | Lien backlog | Vidéo (Teams) |
 | --- | --- | --- | --- |
-| Stéfan TROCH | **[À COMPLÉTER]** | | |
-| Benjamin JUNION | **[À COMPLÉTER]** | | |
-| Grégory LY | **[À COMPLÉTER]** | | |
+| Stéfan TROCH | **CI sur les pull requests (US37)** | | |
+| Benjamin JUNION | **[US09] Prendre une photo** | | |
+| Grégory LY | **[US19] Service du moteur d'analyse** | | |
 | Gildas KOCKEROLS | **[À COMPLÉTER]** | | |
-| Gaspard MUNGUIA COCA | **[À COMPLÉTER]** | | |
-| Lucas DESBEEK | **[À COMPLÉTER]** | | |
+| Gaspard MUNGUIA COCA | **Environnement local Docker Compose (US02)** | | |
+| Lucas DESBEEK | **US33 US34 US36** | | |
 
 ## US candidates (proposition)
 
