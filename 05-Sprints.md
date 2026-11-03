@@ -20,9 +20,9 @@ Sprints de 2 semaines. Vélocité visée : environ 40 points par sprint à parti
 
 | Rôle | S2 | S3 | S4 | S5 | S6 |
 | --- | --- | --- | --- | --- | --- |
-| Product Owner | Stéfan TROCH | | | | |
-| Scrum Master | Stéfan TROCH | | | | |
-| Équipe de développement | Les autres membres | | | | |
+| Product Owner | Stéfan TROCH | Stéfan TROCH | | | |
+| Scrum Master | Stéfan TROCH | Stéfan TROCH | | | |
+| Équipe de développement | Les autres membres | Everybody | | | |
 
 ---
 
@@ -78,26 +78,33 @@ Nous avons passés beaucoup de temps a brainstormer.
 - **Pour améliorer notre productivité :** se fixer des créneaux de travail communs, signaler les blocages dès qu'ils apparaissent, et fusionner plus souvent de petites pull requests.
 ---
 
-## Sprint 3 — 19 octobre au 1er novembre 2026
+## Sprint 3 — 19 octobre au 10 novembre 2026
 
 **Objectif :** capture photo dans l'app et premières étapes du moteur d'analyse (photos de référence, prétraitement, signatures).
 
-### A. Sprint Planning Meeting — *Responsable : Gaspard MUNGUIA COCA*
-- **Date, heure, durée, présents :** **[À COMPLÉTER]**
+### A. Sprint Planning Meeting — *Responsable : Stéfan Troch*
+- **Date, heure, durée, présents :** 19/10/2026, 14h00, 1h30. Présents : Gregory, Gaspard, Benjamin, Lucas et moi-même.
 - **US choisies :** US09 (3), US10 (5), US15 (5), US16 (5), US17 (8), US06 (5), US28 (5), US37 (5) → **41 points**
-- **Déroulement, désaccords, planning poker :** **[À COMPLÉTER]**
+- **Déroulement :** relecture de l'objectif, puis estimation des US au planning poker. Le sprint dure exceptionnellement 3 semaines, donc on a pris plus de points que d'habitude.
+- **Désaccords :** l'US17 allait de 3 à 13 au premier tour. Après discussion, on s'est mis d'accord sur 8. L'US37 a été gardée en dernière priorité.
 
-### B. Daily Scrum — *Responsable : Lucas DESBEEK*
-**[À COMPLÉTER]**
+### B. Daily Scrum — *Responsable :  Stéfan Troch*
+- Environ 3 dailies par semaine, 15 minutes : ce que j'ai fait, ce que je vais faire, ce qui me bloque.
+- Problème de permissions caméra en semaine 1, résolu rapidement.
+- Retard sur l'US17 en semaine 3 : deux membres sont venus aider, et l'US37 a été reportée.
 
 ### C. Sprint Review — *Responsable : Stéfan TROCH*
-**[À COMPLÉTER]**
+- **Démo :** prise de photo, photos de référence, prétraitement et génération d'une signature.
+- **US validées :** US09, US10, US15, US16, US17, US06, US28 → **36 points**
+- **Non terminée :** US37, reportée au sprint 4.
+- **Retour :** le prétraitement est moins fiable quand la luminosité est faible.
 
-### D. Sprint Retrospective — *Responsable : Benjamin JUNION*
-- **Vélocité prévue / réalisée :** 41 / **[À COMPLÉTER]**
-- **Point de contrôle :** si moins de 35 points sont livrés, retirer les bonus (prio 71 à 95) du sprint 6.
-- **[À COMPLÉTER]**
-
+### D. Sprint Retrospective — *Responsable :  Stéfan Troch*
+- **Vélocité prévue / réalisée :** 41 / **36**
+- **Point de contrôle :** 36 ≥ 35, on garde les bonus du sprint 6.
+- **Positif :** entraide dans l'équipe, board GitHub tenu à jour.
+- **À améliorer :** l'US17 était sous-estimée.
+- **Action :** découper les grosses US avant de les estimer et viser environ 30 points au sprint 4.
 ---
 
 ## Sprint 4 — 2 au 15 novembre 2026
