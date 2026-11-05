@@ -71,3 +71,85 @@ flowchart LR
 | Financière | Budget nul : outils gratuits, pas d'API d'IA payante |
 | Utilisateurs | Une identification en 3 actions maximum ; résultat en moins de 5 s |
 | Légale | GDPR : photos traitées uniquement sur nos serveurs, suppression des photos et du compte à la demande |
+
+## D. DB
+
+```mermaid
+erDiagram
+    Utilisateur ||--o{ session : "se connecte"
+    Utilisateur ||--o{ account : "a un mot de passe"
+    Utilisateur ||--o{ AnimalDebloque : "débloque"
+    Animal      ||--o{ AnimalDebloque : "est débloqué"
+    Utilisateur ||--o{ Capture : "prend (5 max par animal)"
+    Animal      ||--o{ Capture : "apparaît sur"
+    Utilisateur ||--o{ TropheeUtilisateur : "obtient"
+    Trophee     ||--o{ TropheeUtilisateur : "est obtenu"
+
+    Utilisateur {
+        int id PK
+        text pseudo UK
+        text email UK
+        boolean emailVerified
+        text image "facultatif"
+        timestamptz dateCreation
+        timestamptz dateModification
+    }
+    session {
+        int id PK
+        int userId FK "cascade"
+        text token UK
+        timestamptz expiresAt
+        text ipAddress "facultatif"
+        text userAgent "facultatif"
+    }
+    account {
+        int id PK
+        int userId FK "cascade"
+        text providerId
+        text accountId
+        text password "hash, facultatif"
+    }
+    verification {
+        int id PK
+        text identifier
+        text value
+        timestamptz expiresAt
+    }
+    Animal {
+        int idAnimal PK
+        int numero UK
+        text cleModele UK "nom de classe renvoyé par l'IA"
+        text nom
+        text nomScientifique
+        text famille
+        text habitat
+        text alimentation
+        text description
+        text imageFiche
+    }
+    AnimalDebloque {
+        int idUtilisateur PK,FK
+        int idAnimal PK,FK
+        timestamptz dateDeblocage
+    }
+    Capture {
+        int idCapture PK
+        int idUtilisateur FK "cascade"
+        int idAnimal FK
+        text cheminPhoto "chemin du fichier sur le disque"
+        float8 score "confiance de l'IA, 0 à 1"
+        timestamptz dateCapture
+    }
+    Trophee {
+        int idTrophee PK
+        text nom
+        text description
+        text conditionObtention
+        text icone
+    }
+    TropheeUtilisateur {
+        int idUtilisateur PK,FK
+        int idTrophee PK,FK
+        timestamptz dateObtention
+    }
+```
