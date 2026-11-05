@@ -7,7 +7,7 @@
 | Élément | Risque | Contre-mesure |
 | --- | --- | --- |
 | Comptes | Vol de mot de passe, attaque par force brute | Mots de passe hachés (bcrypt ou Argon2) ; blocage après 5 échecs ; 8 caractères minimum |
-| Sessions | Vol ou réutilisation du jeton | JWT à durée limitée, stocké dans le stockage sécurisé du téléphone (`expo-secure-store`) |
+| Sessions | Vol ou réutilisation de la session | Sessions Better Auth à durée limitée, jeton dans le stockage sécurisé du téléphone (`expo-secure-store`), limitation des tentatives de connexion |
 | Droits | Accès aux données d'un autre utilisateur ; accès admin non autorisé | Vérification du propriétaire sur chaque route ; rôle `admin` vérifié côté API (403) |
 | Upload de photos | Fichier malveillant, fichier énorme | Type MIME réel vérifié côté serveur ; 10 Mo maximum ; réencodage de l'image |
 | Vie privée | Position GPS dans les métadonnées EXIF | Métadonnées retirées dans l'app avant l'envoi |
@@ -25,16 +25,15 @@
 flowchart LR
     U((Explorateur)) -->|photo, identifiants| APP[App mobile]
     subgraph TB1[Frontière : Internet]
-      APP -->|HTTPS + JWT| RP[Reverse proxy]
+      APP -->|HTTPS + session| RP[Reverse proxy]
     end
     subgraph TB2[Frontière : réseau Docker interne]
       RP --> API[API NestJS]
-      API -->|image| MOT[Moteur d'analyse]
+      API -->|image| MOT[Service IA - machine Linux]
       API <-->|comptes, observations| DB[(PostgreSQL)]
       API <-->|photos| VOL[(Volume photos)]
     end
-    MOT -.->|image, si consentement| GV[Google Cloud Vision]
-    A((Administrateur)) -->|HTTPS + JWT admin| RP
+    A((Administrateur)) -->|HTTPS + session admin| RP
 ```
 
 ## Analyses avec outils

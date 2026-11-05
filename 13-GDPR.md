@@ -6,9 +6,8 @@
 | --- | --- | --- | --- |
 | E-mail, pseudo | Créer et sécuriser le compte | Exécution du service | Jusqu'à la suppression du compte |
 | Mot de passe | Authentification | Exécution du service | Stocké haché, jamais en clair |
-| Photos des observations | Afficher le Pokédex et l'historique | Exécution du service | Jusqu'à la suppression de l'observation ou du compte |
+| Photos des captures (5 max par animal) | Afficher la collection et les photos de l'utilisateur | Exécution du service | Jusqu'à la suppression de la photo ou du compte |
 | Localisation de l'observation | Afficher où l'animal a été vu | **Consentement** (optionnel) | Idem photos |
-| Photos envoyées à l'analyse externe | Identifier l'animal si notre moteur échoue | **Consentement** à chaque envoi | Selon les conditions de Google **[À VÉRIFIER]** |
 
 ## Mesures mises en place
 

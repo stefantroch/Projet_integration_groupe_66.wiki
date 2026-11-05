@@ -6,7 +6,7 @@ Le backend est hébergé sur le **cluster Proxmox de l'école**, dans deux VM Li
 
 | VM | OS | Rôle | Ressources | Adresse |
 | --- | --- | --- | --- | --- |
-| VM application | **[À COMPLÉTER : Debian 12 / Ubuntu 24.04]** | Docker Compose : reverse proxy, API, web app admin, moteur, PostgreSQL | **[À COMPLÉTER : vCPU, RAM, disque]** | **[À COMPLÉTER]** |
+| VM application | **[À COMPLÉTER : Debian 12 / Ubuntu 24.04]** | Docker Compose : reverse proxy, API, PostgreSQL (le service IA tourne sur la machine Linux) | **[À COMPLÉTER : vCPU, RAM, disque]** | **[À COMPLÉTER]** |
 | VM ops | **[À COMPLÉTER]** | Uptime Kuma, sauvegardes, runner GitHub si nécessaire | | |
 
 **Mise en place d'une VM (résumé) :**

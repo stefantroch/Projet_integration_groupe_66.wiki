@@ -1,12 +1,15 @@
 # 3. Backlog
 
-**Outil :** GitHub Project → **[À COMPLÉTER : lien vers le Project]**
-Chaque US est une issue GitHub au format de l'équipe (description, maquettes, critères de validation, prérequis, infos techniques, tâches techniques). Chaque epic est une issue parente ; ses US y sont rattachées comme sous-issues.
+**Outil :** [GitHub Project](https://github.com/users/stefantroch/projects/3/views/1)
+Chaque US est une issue GitHub au format de l'équipe (description, maquettes, critères de validation, prérequis, infos techniques, tâches techniques **par couche**). Chaque epic est une issue parente ; ses US y sont rattachées comme sous-issues.
+
+> Backlog révisé le 5 novembre 2026 (sprint 3) pour coller à ce que nous développons réellement : reconnaissance par un **modèle d'IA entraîné par l'équipe** (le moteur OpenCV « sans IA » est abandonné, voir la rétrospective du sprint 2), déblocage automatique, 5 photos maximum par animal, badges dans le MVP, administration système sur 2 machines.
 
 **Conventions :**
 - **Code unique** : `USxx` (identifiant stable, repris dans le titre de l'issue, les branches et les commits).
-- **Priorité** : de 1 à 100, **le plus petit chiffre est le plus prioritaire**. 1–25 fondation · 26–60 cœur du MVP · 61–70 application complète · 71–100 bonus (coupé en premier en cas de retard).
-- **Complexité** : story points en Fibonacci (1, 2, 3, 5, 8, 13), estimés en planning poker. Étalon : US05 = 3 points. 1 point ≈ 3 h.
+- **Priorité MoSCoW** : `prio:M` (MVP), `prio:S` (souhaitable), `prio:C` (bonus, coupé en premier). Ordre fin dans le champ « Priority » du Project (1 à 100, le plus petit est le plus prioritaire).
+- **Couches** : labels `couche:front` (app Expo), `couche:back` (API NestJS + Prisma), `couche:ia` (modèle + FastAPI), `couche:infra` (administration système et réseau). Chaque issue liste ses tâches par couche.
+- **Complexité** : story points en Fibonacci (1, 2, 3, 5, 8, 13), estimés en planning poker. Étalon : US05 = 3 points.
 - **Valeur client** : *Haute* (cœur de l'expérience), *Moyenne* (utile), *Basse* (confort ou bonus), *Indirecte* (tâche technique nécessaire mais invisible pour l'utilisateur).
 
 ## A. Types d'utilisateurs
@@ -14,85 +17,102 @@ Chaque US est une issue GitHub au format de l'équipe (description, maquettes, c
 | Type | Accès | Description |
 | --- | --- | --- |
 | Visiteur | App mobile, non connecté | Peut créer un compte et se connecter |
-| Explorateur | App mobile | Utilisateur inscrit : identifie des animaux, gère son Pokédex et son profil |
-| Administrateur | Web app d'administration | Gère les fiches espèces, les photos de référence et les comptes |
-| Opérateur | Serveurs (pas un rôle applicatif) | Déploie, supervise, sauvegarde |
+| Explorateur | App mobile | Utilisateur inscrit : photographie des animaux, débloque sa collection, gagne des badges, gère son profil |
+| Administrateur | Routes d'administration (back-office web en bonus) | Configure les badges ; à terme gère les fiches et les comptes |
+| Administrateur système | Serveurs (pas un rôle applicatif) | Installe, sécurise, déploie, supervise et sauvegarde les 2 machines |
 
 ## B. Epics
 
-| Prio | Epic | Objectif | US | Points |
-| --- | --- | --- | --- | --- |
-| 1 | E1 — Socle et infrastructure | Un environnement Docker sur Proxmox prêt pour toute l'équipe | 4 | 17 |
-| 5 | E4 — Moteur d'analyse d'image | Un moteur maison, sans IA, qui compare aux photos de référence | 8 | 43 |
-| 10 | E3 — Capture et identification | Photo → espèce en 3 actions maximum | 5 | 19 |
-| 15 | E2 — Comptes utilisateurs | S'inscrire, se connecter, gérer son profil en sécurité | 4 | 16 |
-| 20 | E9 — CI/CD, supervision, sauvegardes | Déployer automatiquement et ne rien perdre | 4 | 21 |
-| 25 | E5 — Pokédex et observations | Collectionner ses découvertes | 5 | 16 |
-| 30 | E6 — Fiches éducatives | Apprendre quelque chose sur chaque espèce | 3 | 10 |
-| 35 | E7 — Web app d'administration | Gérer espèces, photos de référence et comptes | 4 | 18 |
-| 90 | E8 — Progression : badges et quiz | Motiver l'utilisateur (bonus) | 4 | 18 |
+| Prio | Epic | Objectif | Statut |
+| --- | --- | --- | --- |
+| 1 | [E4 — Reconnaissance par IA](https://github.com/stefantroch/Projet_integration_groupe_66/issues/64) | Un modèle entraîné par l'équipe reconnaît nos espèces et sait dire quand il n'est pas sûr | Bien avancé |
+| 2 | [E3 — Capture et identification](https://github.com/stefantroch/Projet_integration_groupe_66/issues/63) | De la photo au résultat (nouveau, déjà vu ou échec) en 3 actions | Cœur du MVP |
+| 3 | [E5 — Collection et fiches](https://github.com/stefantroch/Projet_integration_groupe_66/issues/65) | Voir sa collection, apprendre sur chaque animal, gérer ses photos | MVP |
+| 4 | [E8 — Badges et progression](https://github.com/stefantroch/Projet_integration_groupe_66/issues/68) | Récompenser la progression | MVP |
+| 5 | [E9 — Infrastructure, réseau et exploitation](https://github.com/stefantroch/Projet_integration_groupe_66/issues/69) | 2 machines, HTTPS, déploiement continu, supervision, sauvegardes | Volet admin système |
+| 6 | [E2 — Comptes et sécurité](https://github.com/stefantroch/Projet_integration_groupe_66/issues/62) | S'inscrire, rester connecté, contrôler ses données | En cours |
+| — | E1 — Socle | Dépôt, Docker Compose, VM Proxmox | Terminé |
+| — | [E7 — Bonus : pour aller plus loin](https://github.com/stefantroch/Projet_integration_groupe_66/issues/67) | Back-office web, missions, quiz, plus d'espèces… | Si le temps le permet |
 
-## C. User stories par ordre de priorité
+L'ancien E6 « Fiches éducatives » est fusionné dans E5.
 
-| Prio | Code | Titre | Epic | Type | Valeur client | Pts | Sprint |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | US01 | Dépôt GitHub structuré | E1 | Task | Indirecte | 2 | S2 |
-| 3 | US02 | Environnement local Docker Compose | E1 | Task | Indirecte | 5 | S2 |
-| 5 | US14 | Définir la liste des espèces | E4 | Task | Indirecte | 2 | S2 |
-| 7 | US05 | Création de compte | E2 | Feature | Haute | 3 | S2 |
-| 9 | US03 | VM Proxmox avec Docker | E1 | Task | Indirecte | 5 | S2 |
-| 11 | US09 | Prendre une photo | E3 | Feature | Haute | 3 | S3 |
-| 13 | US10 | Importer une image de la galerie | E3 | Feature | Haute | 5 | S3 |
-| 15 | US15 | Base de photos de référence | E4 | Task | Indirecte | 5 | S3 |
-| 17 | US16 | Prétraitement des images | E4 | Task | Indirecte | 5 | S3 |
-| 19 | US17 | Signatures des photos de référence | E4 | Task | Indirecte | 8 | S3 |
-| 21 | US06 | Connexion et déconnexion | E2 | Feature | Haute | 5 | S3 |
-| 23 | US28 | Remplir le référentiel d'espèces | E6 | Task | Indirecte | 5 | S3 |
-| 25 | US37 | CI sur les pull requests | E9 | Task | Indirecte | 5 | S3 |
-| 27 | US18 | Comparaison et classement | E4 | Task | Indirecte | 8 | S4 |
-| 29 | US19 | Service du moteur d'analyse | E4 | Task | Indirecte | 5 | S4 |
-| 31 | US38 | Déploiement continu sur Proxmox | E9 | Task | Indirecte | 8 | S4 |
-| 33 | US04 | HTTPS via reverse proxy | E1 | Task | Indirecte | 5 | S4 |
-| 35 | US26 | Consulter une fiche espèce | E6 | Feature | Moyenne | 3 | S4 |
-| 37 | US29 | Web app admin protégée | E7 | Task | Indirecte | 3 | S4 |
-| 39 | US40 | Sauvegarde et restauration | E9 | Task | Indirecte | 5 | S4 |
-| 41 | US08 | Profil et suppression du compte | E2 | Feature | Moyenne | 3 | S4 |
-| 43 | US11 | Afficher le top 3 des espèces | E3 | Feature | Haute | 5 | S5 |
-| 45 | US12 | Confirmer ou corriger l'espèce | E3 | Feature | Haute | 3 | S5 |
-| 47 | US20 | Évaluer et régler le moteur | E4 | Task | Indirecte | 5 | S5 |
-| 49 | US13 | Gérer l'échec d'identification | E3 | Feature | Moyenne | 3 | S5 |
-| 51 | US21 | Ajout automatique au Pokédex | E5 | Feature | Haute | 3 | S5 |
-| 53 | US22 | Afficher le Pokédex | E5 | Feature | Haute | 5 | S5 |
-| 55 | US30 | Gérer les fiches espèces | E7 | Feature | Moyenne | 5 | S5 |
-| 57 | US31 | Illustrations et photos de référence | E7 | Feature | Moyenne | 5 | S5 |
-| 59 | US07 | Mot de passe oublié | E2 | Feature | Moyenne | 5 | S5 |
-| 61 | US39 | Supervision et alertes | E9 | Task | Indirecte | 3 | S6 |
-| 63 | US23 | Historique des observations | E5 | Feature | Moyenne | 3 | S6 |
-| 65 | US24 | Supprimer une observation | E5 | Feature | Basse | 3 | S6 |
-| 67 | US32 | Gérer les comptes | E7 | Feature | Basse | 5 | S6 |
-| 69 | US25 | Rechercher et filtrer le Pokédex | E5 | Feature | Basse | 2 | S6 |
-| 71 | US41 | Analyse externe de secours | E4 | Feature | Moyenne | 5 | S6 |
-| 75 | US33 | Progression par catégorie | E8 | Feature | Basse | 3 | S6 |
-| 80 | US27 | Aperçu des espèces non découvertes | E6 | Feature | Basse | 2 | S6 |
-| 85 | US34 | Badges de découverte | E8 | Feature | Basse | 5 | S6 |
-| 90 | US35 | Quiz sur les espèces découvertes | E8 | Feature | Basse | 5 | S6 |
-| 95 | US36 | Configurer les badges | E8 | Feature | Basse | 5 | S6 |
+## C. User stories par sprint
 
-**Total : 41 US · 178 points · environ 534 h**
+| Prio | Code | Titre | Epic | Couches | Valeur | Pts | Sprint | Statut |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| — | US01 | Dépôt GitHub structuré | E1 | infra | Indirecte | 2 | S2 | ✅ |
+| — | US02 | Environnement local Docker Compose | E1 | infra | Indirecte | 5 | S2 | ✅ |
+| — | US03 | VM Proxmox avec Docker | E1 | infra | Indirecte | 5 | S2 | ✅ |
+| — | US05 | Création de compte | E2 | front, back | Haute | 3 | S2 | ✅ |
+| — | US09 | Prendre une photo | E3 | front | Haute | 3 | S3 | ✅ |
+| — | US37 | CI sur les pull requests | E9 | infra | Indirecte | 5 | S3 | ✅ |
+| 10 | US06 | Connexion et déconnexion | E2 | front, back | Haute | 5 | S3 | En cours |
+| 12 | US10 | Importer une photo de la galerie | E3 | front | Haute | 2 | S3 | En cours |
+| 14 | US15 | Constituer le dataset | E4 | ia | Indirecte | 3 | S3 | À clôturer |
+| 16 | US16 | Entraîner le modèle de reconnaissance | E4 | ia | Indirecte | 5 | S3 | À clôturer |
+| 20 | US28 | Remplir le référentiel (seed) | E5 | back | Indirecte | 3 | S4 | |
+| 22 | US14 | Définir la liste des espèces partagée | E4 | ia, back | Indirecte | 2 | S4 | |
+| 24 | US19 | Service de reconnaissance (FastAPI) | E4 | ia, infra | Indirecte | 3 | S4 | |
+| 26 | US11 | Envoyer la photo et identifier l'animal | E3 | front, back | Haute | 5 | S4 | |
+| 28 | US20 | Évaluer le modèle et fixer le seuil de confiance | E4 | ia, back | Indirecte | 5 | S4 | |
+| 30 | US22 | Afficher ma collection | E5 | front, back | Haute | 3 | S4 | |
+| 32 | US45 | Concevoir l'architecture des 2 machines | E9 | infra | Indirecte | 3 | S4 | |
+| 34 | US46 | Sécuriser les machines | E9 | infra | Indirecte | 3 | S4 | |
+| 36 | US04 | HTTPS via reverse proxy | E9 | infra, front | Indirecte | 5 | S4 | |
+| 40 | US12 | Débloquer un nouvel animal | E3 | front, back | Haute | 5 | S5 | |
+| 42 | US42 | Animal déjà découvert : ajouter ma photo | E3 | front, back | Haute | 3 | S5 | |
+| 44 | US13 | Gérer l'échec d'identification | E3 | front, back | Moyenne | 3 | S5 | |
+| 46 | US34 | Attribuer les badges automatiquement | E8 | back | Moyenne | 5 | S5 | En cours |
+| 48 | US26 | Consulter la fiche d'un animal | E5 | front, back | Haute | 3 | S5 | |
+| 50 | US23 | Voir mes photos d'un animal | E5 | front, back | Moyenne | 3 | S5 | |
+| 52 | US47 | Héberger le service IA sur la machine Linux | E9 | infra, ia | Indirecte | 3 | S5 | |
+| 54 | US38 | Déploiement continu | E9 | infra | Indirecte | 5 | S5 | |
+| 56 | US39 | Supervision et alertes | E9 | infra, back | Indirecte | 3 | S5 | |
+| 60 | US24 | Supprimer une de mes photos | E5 | front, back | Moyenne | 2 | S6 | |
+| 62 | US08 | Profil et suppression du compte (RGPD) | E2 | front, back | Moyenne | 3 | S6 | |
+| 64 | US43 | Voir mes succès | E8 | front | Moyenne | 3 | S6 | |
+| 66 | US33 | Voir ma progression par famille | E8 | front, back | Basse | 3 | S6 | En cours |
+| 68 | US36 | Configurer les badges sans redéployer | E8 | back | Basse | 5 | S6 | En cours |
+| 70 | US40 | Sauvegardes et restauration | E9 | infra | Indirecte | 5 | S6 | |
+
+**Charge restante : fin S3 15 pts · S4 32 pts · S5 33 pts · S6 21 pts (sprint d'une semaine, gel le 11/12).**
+
+### Bonus (prio C, seulement si le MVP est terminé)
+
+| Ordre | Code | Titre | Epic | Couches | Pts |
+| --- | --- | --- | --- | --- | --- |
+| 1 | US44 | Missions hebdomadaires (piste zoos partenaires) | E8 | front, back | 5 |
+| 2 | US48 | Ajouter des espèces au modèle (5 → 10–15) | E4 | ia, back | 5 |
+| 3 | US29 | Web app admin protégée | E7 | front, back | 3 |
+| 4 | US30 | Gérer les fiches animaux | E7 | front, back | 5 |
+| 5 | US32 | Gérer les comptes | E7 | front, back | 5 |
+| 6 | US07 | Mot de passe oublié | E2 | front, back | 5 |
+| 7 | US25 | Rechercher et filtrer la collection | E5 | front | 2 |
+| 8 | US35 | Quiz sur les animaux découverts | E8 | front, back | 5 |
+
+### US fermées lors de la révision
+
+| Code | Raison |
+| --- | --- |
+| US17, US18 | Moteur OpenCV « sans IA » abandonné |
+| US41 | Analyse externe Google Vision inutile : nous avons notre propre modèle |
+| US31 | Photos de référence propres au moteur OpenCV |
+| US21 | Fusionnée dans US12 (déblocage automatique) |
+| US27 | Fusionnée dans US26 (fiche verrouillée) |
 
 ## Definition of Done (commune à toutes les US)
 
 - [ ] Tous les critères d'acceptation sont vérifiés
 - [ ] Le code est relu et fusionné via une pull request
 - [ ] La CI passe (lint et tests)
-- [ ] La fonctionnalité est déployée sur Proxmox et testée sur un vrai téléphone
+- [ ] La fonctionnalité est déployée sur notre infra et testée sur un vrai téléphone
 - [ ] La documentation (README, API, wiki) est à jour
 
-## Description détaillée des US les plus prioritaires
+## Description détaillée des US du parcours principal
 
-Le détail complet de chaque US (description, maquettes, prérequis, infos techniques, tâches) se trouve dans son issue GitHub. Ci-dessous, les critères d'acceptation des US du parcours principal, sous forme de scénarios.
+Le détail complet de chaque US se trouve dans son issue GitHub. Ci-dessous, les critères d'acceptation du parcours principal, sous forme de scénarios.
 
-### US05 — Création de compte *(E2 · prio 7 · 3 pts · S2)*
+### US05 — Création de compte *(E2 · 3 pts · S2 · ✅)*
 
 > En tant que visiteur, je veux créer un compte depuis l'app avec mon e-mail et un mot de passe afin de commencer ma collection.
 
@@ -101,8 +121,8 @@ Scénario : inscription réussie
   Étant donné que je suis sur l'écran d'inscription
   Quand je saisis un e-mail valide, un pseudo et un mot de passe de 8 caractères ou plus
   Et que je valide
-  Alors mon compte est créé avec un mot de passe haché
-  Et je suis redirigé vers mon Pokédex vide
+  Alors mon compte est créé
+  Et j'arrive sur l'accueil de Capturama
 
 Scénario : e-mail déjà utilisé
   Étant donné qu'un compte existe avec l'e-mail "lea@exemple.be"
@@ -111,57 +131,60 @@ Scénario : e-mail déjà utilisé
   Et aucun compte n'est créé
 ```
 
-### US09 — Prendre une photo *(E3 · prio 11 · 3 pts · S3)*
+### US11 — Envoyer la photo et identifier l'animal *(E3 · 5 pts · S4)*
 
-> En tant qu'explorateur, je veux prendre une photo avec la caméra de mon téléphone depuis l'app afin d'identifier un animal sur le terrain.
-
-```gherkin
-Scénario : première utilisation de la caméra
-  Étant donné que je n'ai jamais autorisé l'accès à la caméra
-  Quand j'appuie sur "Photographier"
-  Alors l'app me demande l'autorisation une seule fois
-
-Scénario : photo prise et validée
-  Étant donné que la caméra est ouverte
-  Quand je prends une photo
-  Alors un aperçu plein écran s'affiche avec les boutons "Reprendre" et "Analyser"
-  Quand j'appuie sur "Analyser"
-  Alors la photo est compressée puis envoyée à l'API
-```
-
-### US11 — Afficher le top 3 des espèces *(E3 · prio 43 · 5 pts · S5)*
-
-> En tant qu'explorateur, je veux voir les 3 espèces les plus ressemblantes avec leur score de similarité afin de juger moi-même le résultat.
+> En tant qu'explorateur, je veux appuyer sur « Analyser » et savoir quel animal j'ai photographié afin de le débloquer.
 
 ```gherkin
-Scénario : analyse réussie
-  Étant donné que j'ai envoyé la photo d'un renard
-  Quand l'analyse se termine
-  Alors en moins de 5 secondes je vois 3 propositions
-  Et chaque proposition affiche l'illustration, le nom de l'espèce et un score en %
-  Et la proposition au score le plus élevé est mise en avant
-
 Scénario : analyse en cours
-  Étant donné que j'ai envoyé une photo
-  Tant que le résultat n'est pas arrivé
-  Alors un indicateur de chargement est affiché
+  Étant donné que j'ai pris une photo
+  Quand j'appuie sur "Analyser"
+  Alors la photo est envoyée à POST /api/captures
+  Et un indicateur de chargement reste affiché jusqu'au résultat, en moins de 5 secondes
+
+Scénario : le modèle n'est pas assez sûr
+  Étant donné que le meilleur score renvoyé par l'IA est inférieur à SEUIL_CONFIANCE
+  Alors le back répond 422 ANIMAL_NON_RECONNU
+  Et aucune photo n'est enregistrée
 ```
 
-### US12 — Confirmer ou corriger l'espèce *(E3 · prio 45 · 3 pts · S5)*
+### US12 — Débloquer un nouvel animal *(E3 · 5 pts · S5)*
 
-> En tant qu'explorateur, je veux confirmer l'espèce proposée ou en choisir une autre afin que mon Pokédex reste juste.
+> En tant qu'explorateur, je veux qu'un animal reconnu pour la première fois s'ajoute automatiquement à ma collection afin de voir ma collection grandir.
 
 ```gherkin
-Scénario : confirmation d'une proposition
-  Étant donné que le top 3 est affiché
-  Quand j'appuie sur "C'est bien lui !" sous "Renard roux"
-  Alors une observation "Renard roux" est enregistrée avec ma photo et la date
-
-Scénario : aucune proposition ne convient
-  Étant donné que le top 3 est affiché
-  Quand j'appuie sur "Aucun de ceux-là"
-  Alors je peux rechercher l'espèce dans la liste complète
-  Et l'observation n'est enregistrée qu'après mon choix
+Scénario : première rencontre avec le lion
+  Étant donné que je n'ai pas encore débloqué le lion
+  Quand ma photo est reconnue comme "Panthera leo" au-dessus du seuil
+  Alors le lion est débloqué et ma photo est enregistrée
+  Et je vois l'écran "Nouvel animal !"
+  Et si je gagne un badge, il s'affiche
 ```
 
-**[À COMPLÉTER au fil des sprints : scénarios des US suivantes, analyse technique et décomposition en tâches avant chaque sprint planning]**
+### US42 — Animal déjà découvert *(E3 · 3 pts · S5)*
+
+> En tant qu'explorateur, je veux garder jusqu'à 5 photos d'un même animal afin de conserver mes plus belles prises.
+
+```gherkin
+Scénario : nouvelle photo d'un animal connu
+  Étant donné que j'ai déjà 2 photos du lion
+  Quand une nouvelle photo est reconnue comme lion
+  Alors elle est ajoutée et je vois "Déjà dans ta collection (3/5)"
+
+Scénario : limite atteinte
+  Étant donné que j'ai déjà 5 photos du lion
+  Quand une nouvelle photo est reconnue comme lion
+  Alors elle n'est pas enregistrée
+  Et un message me propose de gérer mes photos pour en supprimer une
+```
+
+### US13 — Gérer l'échec d'identification *(E3 · 3 pts · S5)*
+
+```gherkin
+Scénario : service IA indisponible
+  Étant donné que le service de reconnaissance ne répond pas en 10 secondes
+  Quand j'envoie une photo
+  Alors je vois un message "service indisponible" et un bouton "Réessayer"
+```
+
+**[À COMPLÉTER au fil des sprints : scénarios des US suivantes avant chaque sprint planning]**

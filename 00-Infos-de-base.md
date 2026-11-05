@@ -11,9 +11,9 @@
 | Gaspard MUNGUIA COCA | **Admin / Reseau** |
 | Lucas DESBEEK | **Frontend / UI/UX** |
 
-**Nom du projet :** Animal Dex *(nom provisoire)*
+**Nom du projet :** Capturama
 
-**Idée du projet :** une application mobile qui transforme l'observation de la faune en jeu de collection. L'utilisateur photographie un animal ou importe une photo ; un moteur d'analyse d'image développé par l'équipe, sans intelligence artificielle, compare la photo à une base de photos de référence et propose les 3 espèces les plus ressemblantes. Une fois l'espèce confirmée, elle s'ajoute au Pokédex personnel de l'utilisateur, avec une fiche éducative.
+**Idée du projet :** une application mobile qui transforme l'observation des animaux en jeu de collection éducatif. L'utilisateur photographie un animal ou importe une photo ; un modèle de reconnaissance d'images entraîné par l'équipe identifie l'espèce. Si l'animal est reconnu, il se débloque automatiquement dans la collection de l'utilisateur (jusqu'à 5 photos par animal), avec une fiche éducative et des badges à gagner. Cible à terme : les zoos.
 
 ## Liens
 

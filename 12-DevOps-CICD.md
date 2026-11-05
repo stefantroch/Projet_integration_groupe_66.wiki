@@ -14,7 +14,7 @@ Fichier : `.github/workflows/ci.yml` — déclenché à chaque pull request.
 | mobile | `mobile/` | Installation, ESLint, Jest |
 | admin | `admin/` | Installation, ESLint, Jest, build |
 | api | `api/` | Installation, ESLint, Jest (unitaires + intégration avec PostgreSQL), `npm audit` |
-| moteur | `moteur/` | Installation, Ruff, pytest, `pip-audit` |
+| service IA | `ai-recognition/` | Installation, Ruff, pytest, `pip-audit` |
 
 La fusion est bloquée tant qu'un job échoue.
 **[À COMPLÉTER : capture d'un pipeline vert]**

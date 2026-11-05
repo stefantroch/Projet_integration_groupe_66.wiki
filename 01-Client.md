@@ -9,7 +9,7 @@
 | Type d'utilisateur | Description | Besoins principaux |
 | --- | --- | --- |
 | **Explorateur** (grand public) | Familles, promeneurs, randonneurs, curieux de nature, élèves | Identifier rapidement un animal croisé, garder une trace de ses découvertes, apprendre quelque chose |
-| **Administrateur** | Membre de l'équipe ou du client qui gère le contenu | Tenir à jour les fiches espèces et les photos de référence, gérer les comptes |
+| **Administrateur** | Membre de l'équipe ou du client qui gère le contenu | Tenir à jour les fiches et les badges, gérer les comptes |
 
 ### Personas
 
@@ -26,9 +26,9 @@
 ### Questions préparées pour la première réunion
 
 1. Quel public visez-vous en priorité : enfants, familles, passionnés ?
-2. Quelles espèces le Pokédex doit-il couvrir (région, nombre, catégories) ?
+2. Quelles espèces la collection doit-elle couvrir (région, nombre, catégories) ?
 3. L'application doit-elle fonctionner sans connexion Internet sur le terrain ?
-4. Une analyse externe de secours (service Google, donc de l'IA) est-elle acceptable si notre moteur échoue ?
+4. Un zoo partenaire serait-il intéressé (missions, fiches validées par ses soigneurs) ?
 5. Qui rédigera et validera les fiches éducatives ?
 6. Quelles plateformes sont indispensables : Android, iOS, les deux ?
 7. Quelles données personnelles sommes-nous autorisés à conserver (photos, localisation) ?

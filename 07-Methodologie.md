@@ -25,10 +25,10 @@
 
 ```
 /
-├── mobile/      App React Native + Expo
-├── admin/       Web app d'administration React
-├── api/         API NestJS
-├── moteur/      Moteur d'analyse Python (FastAPI + OpenCV)
+├── frontend/my-app/  App React Native + Expo
+├── backend/         API NestJS + Prisma + Better Auth
+├── ai-recognition/  Service IA : dataset, entraînement, FastAPI
+├── compose.dev.yml  Lancement local (PostgreSQL, API, app, service IA)
 ├── infra/       Docker Compose, configuration du reverse proxy, scripts
 └── .github/     Workflows CI/CD, modèles d'issues et de PR
 ```
@@ -36,13 +36,13 @@
 | Langage | Linter / formateur | Conventions |
 | --- | --- | --- |
 | TypeScript (mobile, admin, API) | ESLint + Prettier | **[À COMPLÉTER : config partagée]** |
-| Python (moteur) | Ruff | PEP 8 |
+| Python (service IA) | Ruff | PEP 8 |
 
 ## C. Utilisation de Git
 
-- **Branches :** `main` protégée · une branche par US : `feature/US17-signatures`, `fix/US11-timeout`.
-- **Commits :** format Conventional Commits, avec le code de l'US : `feat(US17): extraction de l'histogramme HSV`.
-- **Pull requests :** titre `[US17] …`, lien vers l'issue (`Closes #NN`), 1 relecture obligatoire, CI verte avant fusion.
+- **Branches :** `main` protégée · une branche par US : `feature/US11-captures`, `fix/US13-timeout`.
+- **Commits :** format Conventional Commits, avec le code de l'US : `feat(US11): appel du service IA`.
+- **Pull requests :** titre `[US11] …`, lien vers l'issue (`Closes #NN`), 1 relecture obligatoire, CI verte avant fusion.
 
 ## D. Rythme des échanges
 

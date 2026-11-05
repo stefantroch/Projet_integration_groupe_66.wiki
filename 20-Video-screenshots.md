@@ -9,8 +9,8 @@ Proposition de déroulé :
 | Durée | Contenu |
 | --- | --- |
 | 0:00 – 0:20 | Le problème : on croise un animal, on ne sait pas ce que c'est |
-| 0:20 – 1:20 | Démo : photo → top 3 → « C'est bien lui ! » → nouvelle espèce dans le Pokédex → fiche |
-| 1:20 – 2:00 | Sous le capot : moteur maison sans IA, architecture Docker sur Proxmox |
+| 0:20 – 1:20 | Démo : photo → « Nouvel animal ! » → badge → collection → fiche |
+| 1:20 – 2:00 | Sous le capot : modèle d'IA entraîné par l'équipe, architecture Docker sur 2 machines (Proxmox + Linux) |
 | 2:00 – 2:30 | Points forts et chiffres (taux de réussite, nombre d'espèces) |
 
 ## Screenshots (5 à 15)
@@ -19,11 +19,11 @@ Proposition de déroulé :
 
 1. Écran d'accueil
 2. Prise de photo
-3. Résultat avec le top 3
+3. Écran « Nouvel animal ! » avec un badge gagné
 4. Animation « Nouvelle espèce ! »
-5. Pokédex avec espèces découvertes et silhouettes
+5. Collection avec animaux débloqués et silhouettes
 6. Fiche espèce
 7. Écran d'échec avec conseils
-8. Web app admin : photos de référence d'une espèce
+8. Uptime Kuma : supervision des 2 machines
 9. Pipeline GitHub Actions vert
 10. Tableau de bord de supervision

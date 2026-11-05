@@ -2,163 +2,172 @@
 
 ## A. Schéma de fonctionnement et schéma réseau
 
+Capturama est hébergé sur **2 machines** : une sous **Proxmox** (l'application) et une sous **Linux** (IA, supervision, sauvegardes, déploiement). Répartition proposée, à finaliser dans US45.
+
 ```mermaid
 flowchart TB
     subgraph Téléphone
       APP[App mobile<br/>React Native + Expo]
     end
-    subgraph Navigateur
-      ADM[Web app admin]
-    end
-    GH[GitHub Actions] -->|déploie via SSH| VMAPP
-    subgraph Proxmox[Cluster Proxmox]
-      subgraph VMAPP[VM application — Docker Compose]
-        RP[Reverse proxy<br/>HTTPS :443]
-        API[API NestJS]
-        ADMS[Web app admin]
-        MOT[Moteur d'analyse<br/>FastAPI + OpenCV]
+    INTERNET((Internet<br/>nom de domaine))
+    subgraph M1[Machine 1 — Proxmox]
+      subgraph VMAPP[VM app — Docker Compose]
+        RP[Reverse proxy<br/>HTTPS :443 / :80]
+        API[API NestJS<br/>Better Auth]
         DB[(PostgreSQL)]
         VOL[(Volume photos)]
       end
-      subgraph VMOPS[VM ops]
-        SUP[Uptime Kuma]
-        BAK[Sauvegardes]
-      end
     end
-    APP -->|HTTPS| RP
-    ADM -->|HTTPS| RP
+    subgraph M2[Machine 2 — Linux]
+      IA[Service IA<br/>FastAPI + ResNet18 :8000]
+      SUP[Uptime Kuma]
+      BAK[Sauvegardes]
+      RUN[Runner GitHub Actions]
+    end
+    GH[GitHub] -->|jobs| RUN
+    APP -->|HTTPS| INTERNET --> RP
     RP --> API
-    RP --> ADMS
-    API --> MOT
     API --> DB
     API --> VOL
-    MOT -.->|secours, si activé| GV[Google Cloud Vision]
+    API -->|HTTP, IP de la VM app uniquement| IA
     SUP -.->|/health| API
-    BAK -.-> DB
-    BAK -.-> VOL
+    SUP -.->|/health| IA
+    BAK -.->|pg_dump + photos via SSH| VMAPP
+    RUN -.->|déploiement SSH| VMAPP
 ```
 
-Seul le reverse proxy est exposé (ports 443 et 80 pour la redirection). Le moteur d'analyse et la base de données ne sont accessibles que sur le réseau Docker interne.
+| De | Vers | Port | Pourquoi |
+| --- | --- | --- | --- |
+| Téléphones (Internet) | VM app | 443 (80 pour Let's Encrypt et la redirection) | App mobile → API |
+| VM app | Machine Linux | 8000 | API → service IA |
+| Machine Linux | VM app | 22, 443 | Déploiement, sauvegardes, sondes `/health` |
+| Machine Linux | Proxmox | 8006 | Supervision de l'hyperviseur |
+| Équipe (LAN ou VPN) | Les deux | 22 | Administration, SSH par clé uniquement |
 
-## B. Structure de l'application et parcours d'une analyse
+Tout le reste est refusé (ufw en « deny » par défaut). PostgreSQL et le service IA ne sont jamais exposés sur Internet.
+
+**Pourquoi cette répartition :** l'inférence (gourmande en CPU) est isolée de l'API ; la supervision tourne hors de la machine surveillée, donc elle alerte même si la machine Proxmox tombe ; les sauvegardes sont stockées sur une autre machine que les données.
+
+## B. Parcours d'une capture
 
 ```mermaid
 sequenceDiagram
     actor U as Explorateur
     participant A as App mobile
     participant API as API NestJS
-    participant M as Moteur Python
+    participant IA as Service IA (FastAPI)
     participant DB as PostgreSQL
-    U->>A: Prend une photo
-    A->>A: Compression (1024 px) et retrait du GPS
-    A->>API: POST /api/analyses (photo + jeton)
-    API->>M: POST /analyse (image)
-    M->>M: Prétraitement → signature → comparaison
-    M-->>API: top 3 (species_id + score)
-    API->>DB: Enregistre l'analyse
-    API-->>A: top 3 avec noms et illustrations
-    U->>A: « C'est bien lui ! »
-    A->>API: POST /api/analyses/:id/confirm
-    API->>DB: Crée l'observation
-    API-->>A: Nouvelle espèce !
+    U->>A: Prend ou importe une photo
+    A->>A: Redimensionne (1024 px) et réencode en JPEG (retire le GPS)
+    A->>API: POST /api/captures (photo + session)
+    API->>API: Vérifie le type et la taille
+    API->>IA: POST /predict (image)
+    IA-->>API: top 3 { species, score }
+    alt score < SEUIL_CONFIANCE
+      API-->>A: 422 ANIMAL_NON_RECONNU
+    else animal pas encore débloqué
+      API->>DB: AnimalDebloque + Capture + badges
+      API-->>A: 201 NOUVEAU (+ badges obtenus)
+    else déjà débloqué, moins de 5 photos
+      API->>DB: Capture + badges
+      API-->>A: 200 DEJA_DEBLOQUE
+    else 5 photos atteintes
+      API-->>A: 409 LIMITE_PHOTOS_ATTEINTE
+    end
 ```
 
-**Comment fonctionne le moteur d'analyse (sans IA) :**
-1. **Une seule fois**, à l'ajout de chaque photo de référence : prétraitement, puis calcul de sa **signature** (histogramme de couleurs HSV, orientation des contours, points-clés ORB), stockée en base.
-2. **À chaque analyse** : même prétraitement sur la photo de l'utilisateur, calcul de sa signature, comparaison avec toutes les signatures stockées, score par espèce (somme pondérée des critères), renvoi des 3 meilleures.
+**Comment fonctionne la reconnaissance :** un réseau de neurones convolutif **ResNet18**, pré-entraîné sur ImageNet, est affiné (transfer learning) sur nos photos iNaturalist (voir US15 et US16). Il renvoie une probabilité par espèce connue. Comme il répond toujours quelque chose, même pour une image sans animal, le back applique un **seuil de confiance** fixé à partir de l'évaluation (US20). Ce n'est pas un LLM : c'est un modèle de classification d'images.
+
+Codes d'erreur communs : `400 IMAGE_INVALIDE`, `422 ANIMAL_NON_RECONNU`, `409 LIMITE_PHOTOS_ATTEINTE`, `503 SERVICE_INDISPONIBLE`.
 
 ## C. Base de données
+
+Schéma cible après la migration du sprint 4. Les tables `session`, `account` et `verification` sont gérées par Better Auth.
+
 ```mermaid
 erDiagram
-    Utilisateur ||--|| MotDePasse : "a pour"
     Utilisateur ||--o{ AnimalDebloque : debloque
     Animal ||--o{ AnimalDebloque : "est debloque par"
-    Animal ||--|{ PhotoReference : "a pour reference"
+    AnimalDebloque ||--o{ Capture : "contient (5 max)"
     Utilisateur ||--o{ TropheeUtilisateur : obtient
     Trophee ||--o{ TropheeUtilisateur : "est obtenu par"
 
-    MotDePasse {
-      int idUtilisateur PK, FK
-      string mdpHash
-    }
     Utilisateur {
       int idUtilisateur PK
       string pseudo
       string email
+      boolean emailVerified
       timestamp dateCreation
-      string role
-      boolean actif
-    }
-    AnimalDebloque {
-      int idUtilisateur PK, FK
-      int idAnimal PK, FK
-      timestamp dateDeblocage
-      string photo
-      real scoreSimilarite
-      real latitude
-      real longitude
     }
     Animal {
       int idAnimal PK
       int numero
+      string cleModele "nom de classe du modele"
       string nom
       string nomScientifique
       string famille
       text habitat
       text alimentation
       text description
-      string statutConservation
       string imageFiche
-      boolean archive
     }
-    PhotoReference {
-      int idPhotoReference PK
+    AnimalDebloque {
+      int idUtilisateur PK, FK
+      int idAnimal PK, FK
+      timestamp dateDeblocage
+    }
+    Capture {
+      int idCapture PK
+      int idUtilisateur FK
       int idAnimal FK
       string cheminPhoto
-      bytea signature
+      real score
+      timestamp dateCapture
     }
     Trophee {
-      int idTrophe PK
+      int idTrophee PK
       string nom
       text description
-      string conditionObtention
+      string conditionObtention "texte affiche"
+      string typeCondition
+      int seuil
+      string famille
       string icone
     }
     TropheeUtilisateur {
       int idUtilisateur PK, FK
-      int idTrophe PK, FK
+      int idTrophee PK, FK
       timestamp dateObtention
     }
 ```
 
-Les photos sont stockées sur un volume Docker ; la base ne conserve que leur chemin.
+Les photos sont stockées sur un volume Docker ; la base ne conserve que leur chemin. La suppression d'un compte supprime en cascade ses déblocages, captures, badges et fichiers (US08).
 
 ## D. API
 
-Documentation interactive : **[À COMPLÉTER : lien Swagger, par exemple `https://DOMAINE/api/docs`]** (générée automatiquement avec `@nestjs/swagger`).
+Documentation interactive : Swagger sur `/api/docs` (hors production), générée avec `@nestjs/swagger`. Les routes `/api/auth/*` sont fournies par Better Auth.
 
-| Méthode | Route | Rôle | US |
-| --- | --- | --- | --- |
-| POST | `/api/auth/register` | Inscription | US05 |
-| POST | `/api/auth/login` · `/api/auth/logout` | Connexion, déconnexion | US06 |
-| POST | `/api/auth/forgot` · `/api/auth/reset` | Mot de passe oublié | US07 |
-| GET · PATCH · DELETE | `/api/me` | Profil, suppression du compte | US08 |
-| POST | `/api/analyses` | Envoi d'une photo, renvoie le top 3 | US10, US11 |
-| POST | `/api/analyses/:id/confirm` | Confirmation de l'espèce | US12, US21 |
-| POST | `/api/analyses/:id/external` | Analyse externe de secours | US41 |
-| GET | `/api/pokedex` | Pokédex de l'utilisateur | US22 |
-| GET | `/api/species/:id` | Fiche espèce | US26 |
-| GET | `/api/species/:id/observations` | Mes observations d'une espèce | US23 |
-| DELETE | `/api/observations/:id` | Supprimer une observation | US24 |
-| GET · POST · PATCH | `/api/admin/species` | Gestion des fiches | US30 |
-| POST · DELETE | `/api/admin/species/:id/reference-photos` | Photos de référence | US31 |
-| GET · PATCH · DELETE | `/api/admin/users` | Gestion des comptes | US32 |
-| POST | `/analyse` *(moteur, interne)* | Top 3 pour une image | US19 |
-| GET | `/health` *(chaque service)* | Supervision | US39 |
+| Méthode | Route | Rôle | US | Statut |
+| --- | --- | --- | --- | --- |
+| POST | `/api/auth/sign-up/email` | Inscription | US05 | ✅ |
+| POST | `/api/auth/sign-in/email` · `/api/auth/sign-out` | Connexion, déconnexion | US06 | ✅ |
+| POST | `/api/auth/update-user` · `/api/auth/change-password` · `/api/auth/delete-user` | Profil, suppression du compte | US08 | partiel |
+| GET | `/api/animaux` | Collection (tous les animaux + `debloque`) | US22 | ✅ |
+| GET | `/api/animaux/:id` | Fiche (verrouillée si non débloqué) | US26 | partiel |
+| POST | `/api/captures` | Envoi d'une photo, identification, déblocage | US11, US12, US42, US13 | |
+| GET | `/api/animaux/:id/captures` | Mes photos d'un animal | US23 | |
+| GET | `/api/captures/:id/image` | Image d'une capture (propriétaire uniquement) | US23 | |
+| DELETE | `/api/captures/:id` | Supprimer une de mes photos | US24 | |
+| GET | `/api/badges` | Tous les badges + `obtenu` | US43 | ✅ |
+| GET | `/api/profil` | Statistiques par famille | US33 | |
+| POST · PATCH | `/api/admin/badges` | Configurer les badges (rôle admin) | US36 | |
+| GET | `/api/health` | Supervision (API + base) | US39 | |
+| POST | `/predict` *(service IA, interne)* | Top 3 pour une image | US19 | ✅ |
+| GET | `/health` *(service IA)* | Modèle chargé ou non | US19 | ✅ |
 
 ## E. Fonctionnements intéressants
 
-**[À COMPLÉTER au fil du projet]** : réglage des poids du moteur, gestion des photos HEIC, attribution des badges…
+**[À COMPLÉTER au fil du projet]** : choix du seuil de confiance, règles des badges, limite des 5 photos, répartition sur 2 machines…
 
 ## F. Configuration
 
@@ -166,15 +175,15 @@ Fichier `.env.example` versionné ; les vrais `.env` ne le sont jamais.
 
 | Variable | Service | Exemple |
 | --- | --- | --- |
-| `DATABASE_URL` | API | `postgresql://animaldex:***@db:5432/animaldex` |
-| `JWT_SECRET` | API | *(secret)* |
-| `MOTEUR_URL` | API | `http://moteur:8000` |
-| `SIMILARITY_THRESHOLD` | Moteur | `40` |
-| `EXTERNAL_ANALYSIS_ENABLED` | Moteur | `false` |
-| `GOOGLE_VISION_API_KEY` | Moteur | *(secret)* |
-| `EXPO_PUBLIC_API_URL` | App mobile | `https://DOMAINE/api` |
+| `DATABASE_URL` | API | `postgresql://dev:***@postgres:5432/projet66` |
+| `FRONTEND_ORIGINS` | API | `http://localhost:8081` |
+| `RECOGNITION_URL` | API | `http://recognition:8000` (dev) · `http://<ip-linux>:8000` (prod) |
+| `SEUIL_CONFIANCE` | API | fixé par US20 |
+| `MODEL_PATH` | Service IA | `/models/best_model.pth` |
+| `EXPO_PUBLIC_API_URL` | App mobile | `https://DOMAINE` |
 
 ## G. Documents utiles
 
 - Cahier des charges : **[À COMPLÉTER : lien]**
 - [Backlog](03-Backlog)
+- Routes du backend : `backend/docs/routes.md`

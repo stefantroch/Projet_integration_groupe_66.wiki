@@ -7,13 +7,13 @@
 | [Documentation Expo](https://docs.expo.dev) | App mobile, caméra, galerie, stockage sécurisé |
 | [React Native](https://reactnative.dev) | App mobile |
 | [NestJS](https://docs.nestjs.com) | API |
-| [FastAPI](https://fastapi.tiangolo.com) | Service du moteur d'analyse |
-| [OpenCV](https://docs.opencv.org) | Prétraitement, histogrammes, ORB, comparaison |
+| [FastAPI](https://fastapi.tiangolo.com) | Service de reconnaissance |
+| [PyTorch](https://pytorch.org/docs) · [torchvision](https://pytorch.org/vision/stable/) | Entraînement et inférence du modèle (ResNet18) |
 | [PostgreSQL](https://www.postgresql.org/docs/) | Base de données |
 | [Docker](https://docs.docker.com) | Conteneurs, Docker Compose |
 | [Proxmox VE](https://pve.proxmox.com/wiki/Main_Page) | Hébergement |
 | [GitHub Actions](https://docs.github.com/actions) | CI/CD |
-| [Google Cloud Vision](https://cloud.google.com/vision/docs) | Analyse externe de secours |
+| [iNaturalist API](https://api.inaturalist.org/v1/docs/) | Photos sous licence libre pour le dataset |
 | [Uptime Kuma](https://github.com/louislam/uptime-kuma) | Supervision |
 
 ## Données

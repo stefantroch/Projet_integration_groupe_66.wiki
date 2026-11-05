@@ -109,10 +109,10 @@ Nous avons passés beaucoup de temps a brainstormer.
 
 ## Sprint 4 — 2 au 15 novembre 2026
 
-**Objectif :** moteur fonctionnel (comparaison + service), déploiement continu, HTTPS, base de la web app admin.
+**Objectif :** la photo est identifiée de bout en bout (seed, service IA, seuil, `POST /api/captures`), la collection s'affiche, l'infra 2 machines est sécurisée et en HTTPS.
 
 ### A. Sprint Planning Meeting — *Responsable : Grégory LY*
-- **US prévues :** US18 (8), US19 (5), US38 (8), US04 (5), US26 (3), US29 (3), US40 (5), US08 (3) → **40 points**
+- **US prévues :** US28 (3), US14 (2), US19 (3), US11 (5), US20 (5), US22 (3), US45 (3), US46 (3), US04 (5) → **32 points**
 - **[À COMPLÉTER]**
 
 ### B. Daily Scrum — *Responsable : Gildas KOCKEROLS*
@@ -122,17 +122,17 @@ Nous avons passés beaucoup de temps a brainstormer.
 **[À COMPLÉTER]**
 
 ### D. Sprint Retrospective — *Responsable : Lucas DESBEEK*
-- **Vélocité prévue / réalisée :** 40 / **[À COMPLÉTER]**
+- **Vélocité prévue / réalisée :** 32 / **[À COMPLÉTER]**
 - **[À COMPLÉTER]**
 
 ---
 
 ## Sprint 5 — 16 au 29 novembre 2026
 
-**Objectif :** MVP complet : photo → top 3 → confirmation → Pokédex, et gestion des fiches dans l'admin.
+**Objectif :** MVP complet : nouvel animal, déjà vu, échec, fiche, mes photos, badges ; IA sur la machine Linux, déploiement continu, supervision.
 
 ### A. Sprint Planning Meeting — *Responsable : Benjamin JUNION*
-- **US prévues :** US11 (5), US12 (3), US20 (5), US13 (3), US21 (3), US22 (5), US30 (5), US31 (5), US07 (5) → **39 points**
+- **US prévues :** US12 (5), US42 (3), US13 (3), US34 (5), US26 (3), US23 (3), US47 (3), US38 (5), US39 (3) → **33 points**
 - **[À COMPLÉTER]**
 
 ### B. Daily Scrum — *Responsable : Stéfan TROCH*
@@ -142,7 +142,7 @@ Nous avons passés beaucoup de temps a brainstormer.
 **[À COMPLÉTER]**
 
 ### D. Sprint Retrospective — *Responsable : Gaspard MUNGUIA COCA*
-- **Vélocité prévue / réalisée :** 39 / **[À COMPLÉTER]**
+- **Vélocité prévue / réalisée :** 33 / **[À COMPLÉTER]**
 - **[À COMPLÉTER]**
 
 ---
@@ -152,7 +152,7 @@ Nous avons passés beaucoup de temps a brainstormer.
 **Objectif :** application complète, bonus si le temps le permet, préparation de la présentation. Gel des fonctionnalités le vendredi 11 décembre, répétition le 14, présentation le 15.
 
 ### A. Sprint Planning Meeting — *Responsable : Gildas KOCKEROLS*
-- **US prévues :** US39 (3), US23 (3), US24 (3), US32 (5), US25 (2) + bonus US41 (5), US33 (3), US27 (2), US34 (5), US35 (5), US36 (5) → **41 points**
+- **US prévues :** US24 (2), US08 (3), US43 (3), US33 (3), US36 (5), US40 (5) → **21 points**, + bonus si le temps le permet : US44 (5), US48 (5)
 - **[À COMPLÉTER]**
 
 ### B. Daily Scrum — *Responsable : Grégory LY*
@@ -162,5 +162,5 @@ Nous avons passés beaucoup de temps a brainstormer.
 **[À COMPLÉTER]**
 
 ### D. Sprint Retrospective — *Responsable : Stéfan TROCH*
-- **Vélocité prévue / réalisée :** 41 / **[À COMPLÉTER]**
+- **Vélocité prévue / réalisée :** 21 / **[À COMPLÉTER]**
 - **[À COMPLÉTER]**

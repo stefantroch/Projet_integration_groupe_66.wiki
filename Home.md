@@ -1,6 +1,6 @@
-# Animal Dex — Wiki du projet d'intégration
+# Capturama — Wiki du projet d'intégration
 
-**Animal Dex** est une application mobile (Android et iOS) de type Pokédex pour les animaux réels : l'utilisateur photographie ou importe une photo, un **moteur d'analyse d'image développé par l'équipe, sans IA**, identifie l'espèce en la comparant à une base de photos de référence, puis l'ajoute à sa collection personnelle. Le backend est conteneurisé avec Docker et hébergé sur Proxmox.
+**Capturama** est une application mobile (Android et iOS) éducative et ludique : l'utilisateur photographie ou importe une photo d'animal, un **modèle de reconnaissance d'images entraîné par l'équipe** l'identifie, et l'animal se débloque automatiquement dans sa collection, avec une fiche éducative et des badges à gagner. Cible à terme : les zoos, un cadre sûr pour photographier les animaux. Le backend est conteneurisé avec Docker et hébergé sur deux machines (Proxmox et Linux).
 
 **Équipe :** Stéfan TROCH · Benjamin JUNION · Grégory LY · Gildas KOCKEROLS · Gaspard MUNGUIA COCA · Lucas DESBEEK
 

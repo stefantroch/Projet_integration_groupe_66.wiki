@@ -23,21 +23,20 @@ cd REPO
 ```bash
 cp .env.example .env
 ```
-Renseigner au minimum `DATABASE_URL` et `JWT_SECRET`. Laisser `EXTERNAL_ANALYSIS_ENABLED=false` si vous n'avez pas de clé Google Cloud Vision.
+Renseigner au minimum `DATABASE_URL` et `FRONTEND_ORIGINS` (voir `backend/.env.example`). Placer le modèle `best_model.pth` dans `ai-recognition/checkpoints/`.
 
 ## 3. Lancer le backend
 
 ```bash
-docker compose up -d --build
+EXPO_HOST_IP=<ip-du-pc> docker compose -f compose.dev.yml up -d --build
 ```
-Démarre : API, moteur d'analyse, PostgreSQL et web app admin.
+Démarre : PostgreSQL, API, app Expo et service IA.
 
 ## 4. Initialiser les données
 
 ```bash
-docker compose exec api npm run seed:species          # fiches des espèces (US28)
-docker compose exec moteur python compute_signatures.py   # signatures des photos de référence (US17)
-docker compose exec api npm run create-admin          # premier compte administrateur (US29)
+docker compose -f compose.dev.yml exec backend npm run seed   # animaux, fiches et badges (US28)
+docker compose -f compose.dev.yml exec backend npm run create-admin   # premier administrateur (US36)
 ```
 **[À COMPLÉTER : noms exacts des scripts]**
 
@@ -57,4 +56,4 @@ Scanner le QR code avec Expo Go. Sur un téléphone réel, `EXPO_PUBLIC_API_URL`
 | API | http://localhost:3000/api **[À VÉRIFIER : port]** |
 | Documentation API | http://localhost:3000/api/docs |
 | Web app admin | http://localhost:5173 **[À VÉRIFIER]** |
-| Moteur (santé) | http://localhost:8000/health |
+| Service IA (santé) | http://localhost:8000/health |
