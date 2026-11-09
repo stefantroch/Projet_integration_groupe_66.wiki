@@ -91,17 +91,17 @@ Nous avons passés beaucoup de temps a brainstormer.
 ### B. Daily Scrum — *Responsable :  Stéfan Troch*
 - Environ 3 dailies par semaine, 15 minutes : ce que j'ai fait, ce que je vais faire, ce qui me bloque.
 - Problème de permissions caméra en semaine 1, résolu rapidement.
-- Retard sur l'US17 en semaine 3 : deux membres sont venus aider, et l'US37 a été reportée.
+- Retard sur l'US17 en semaine 3 : deux membres sont venus aider, et l'US37 a été décalée en fin de sprint.
 
 ### C. Sprint Review — *Responsable : Stéfan TROCH*
-- **Démo :** prise de photo, photos de référence, prétraitement et génération d'une signature.
-- **US validées :** US09, US10, US15, US16, US17, US06, US28 → **36 points**
-- **Non terminée :** US37, reportée au sprint 4.
+- **Démo :** prise de photo, photos de référence, prétraitement et génération d'une signature, pipeline CI qui bloque une PR en échec puis la laisse passer une fois corrigée.
+- **US validées :** US09, US10, US15, US16, US17, US06, US28, US37 → **41 points**
+- **US37 :** terminée en fin de sprint (PR [#134](https://github.com/stefantroch/Projet_integration_groupe_66/pull/134) fusionnée le 09/11/2026).
 - **Retour :** le prétraitement est moins fiable quand la luminosité est faible.
 
 ### D. Sprint Retrospective — *Responsable :  Stéfan Troch*
-- **Vélocité prévue / réalisée :** 41 / **36**
-- **Point de contrôle :** 36 ≥ 35, on garde les bonus du sprint 6.
+- **Vélocité prévue / réalisée :** 41 / **41**
+- **Point de contrôle :** 41 ≥ 35, on garde les bonus du sprint 6.
 - **Positif :** entraide dans l'équipe, board GitHub tenu à jour.
 - **À améliorer :** l'US17 était sous-estimée.
 - **Action :** découper les grosses US avant de les estimer et viser environ 30 points au sprint 4.

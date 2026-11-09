@@ -1,12 +1,12 @@
 # 19. US personnelles et vidéos
 
-Chaque étudiant réalise **seul** une US (ou deux combinées) spécifique au projet, intéressante, assez prioritaire pour être faite tôt, et présentée dans une vidéo de 10 minutes maximum.
+Chaque étudiant réalise **seul** une US (ou deux combinées) spécifique au projet, intéressante, assez prioritaire pour être faite tôt, et présentée dans une vidéo d'environ 5 minutes (enregistrée avec Teams).
 
 ## Attribution
 
 | Étudiant | US perso | Lien backlog | Vidéo (Teams) |
 | --- | --- | --- | --- |
-| Stéfan TROCH | **CI sur les pull requests (US37)** | | |
+| Stéfan TROCH | **CI sur les pull requests (US37)** — tâche technique | [#107](https://github.com/stefantroch/Projet_integration_groupe_66/issues/107) · PR [#134](https://github.com/stefantroch/Projet_integration_groupe_66/pull/134) · [doc CI](12-DevOps-CICD) | **[À COMPLÉTER : lien Teams]** |
 | Benjamin JUNION | **[US09] Prendre une photo** | | |
 | Grégory LY | **[US19] Service de reconnaissance (FastAPI)** | | |
 | Gildas KOCKEROLS | **[À COMPLÉTER]** | | |
@@ -32,9 +32,29 @@ Choisies parce qu'elles sont propres à Capturama, mobilisent des compétences v
 
 ## Contenu attendu de chaque vidéo
 
+Dans cet ordre :
+
 1. Une démo de l'US qui fonctionne dans le projet
 2. L'US bien décrite dans le backlog
 3. Les tâches de l'US dans le gestionnaire de tâches
 4. Les commits liés à l'US
 5. Une explication technique détaillée (schémas, code front et back, API, base de données, configuration…)
 6. Ce qui a été mis en place pour tester
+
+**Cas particuliers :** si une US est trop petite, on peut en combiner deux. Si le projet comporte surtout des tâches techniques intéressantes, on peut en prendre une à la place d'une US (à valider avec le professeur), décrite comme une US.
+
+---
+
+## Stéfan TROCH — US37 : CI sur les pull requests
+
+> *En tant que développeur, je veux que chaque pull request soit vérifiée automatiquement afin de ne pas casser `main`.*
+> Epic E9 · Priorité M · 5 points · Sprint 3 · tâche technique
+
+| Étape de la vidéo | Ce qui est montré |
+| --- | --- |
+| 1. Démo | Une PR vers `dev` avec une erreur de lint : le check passe au rouge et le bouton *Merge* est bloqué. Après la correction, les 3 jobs repassent au vert et la fusion est autorisée. |
+| 2. Backlog | Issue [#107](https://github.com/stefantroch/Projet_integration_groupe_66/issues/107) : description, critères de validation, prérequis (US01, US02) |
+| 3. Tâches | Liste de tâches de l'issue et carte *Done* dans le GitHub Project |
+| 4. Commits | Branche `feature/us37-ci`, fusionnée par la PR [#134](https://github.com/stefantroch/Projet_integration_groupe_66/pull/134) (commits `feature/CI-US37 …`) |
+| 5. Technique | `.github/workflows/ci.yml` : déclencheur, 3 jobs en parallèle, service PostgreSQL, cache npm/pip, ruleset GitHub qui rend les checks obligatoires. Détail sur la page [12. DevOps, CI/CD](12-DevOps-CICD). |
+| 6. Tests | Ce que la CI exécute à chaque PR : lint, tests unitaires, test d'intégration avec une vraie base, vérification des types. Détail sur la page [9. Testing](09-Testing). |
