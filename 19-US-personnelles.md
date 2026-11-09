@@ -6,9 +6,9 @@ Chaque étudiant réalise **seul** une US (ou deux combinées) spécifique au pr
 
 | Étudiant | US perso | Lien backlog | Vidéo (Teams) |
 | --- | --- | --- | --- |
-| Stéfan TROCH | **CI sur les pull requests (US37)** — tâche technique | [#107](https://github.com/stefantroch/Projet_integration_groupe_66/issues/107) · PR [#134](https://github.com/stefantroch/Projet_integration_groupe_66/pull/134) · [doc CI](12-DevOps-CICD) | **[À COMPLÉTER : lien Teams]** |
-| Benjamin JUNION | **[US09] Prendre une photo** | | |
-| Grégory LY | **[US19] Service de reconnaissance (FastAPI)** | | |
+| Stéfan TROCH | **CI sur les pull requests (US37)** — tâche technique | [#107](https://github.com/stefantroch/Projet_integration_groupe_66/issues/107) · PR [#134](https://github.com/stefantroch/Projet_integration_groupe_66/pull/134) · [doc CI](12-DevOps-CICD) | **[lien teams](https://ephec.sharepoint.com/:v:/r/sites/2026T3042Projetdintgration-G6-Animaux/Documents%20partages/[US-37-Perso-Stefan-TrochV2.mp4](https://ephec.sharepoint.com/:v:/r/sites/2026T3042Projetdintgration-G6-Animaux/Documents%20partages/US-37-Perso-Stefan-TrochV2.mp4?d=w50fac24095af4afaaf3b32d72acf5dea&csf=1&web=1&e=CckCMU)?d=w50fac24095af4afaaf3b32d72acf5dea&csf=1&web=1&e=CckCMU)** |
+| Benjamin JUNION | **[US09] Prendre une photo** | |  **[lien YT](https://youtu.be/ASc909gQAn4)** |
+| Grégory LY | **[US19] Service de reconnaissance (FastAPI)** | |**[lien Teams](https://ephec.sharepoint.com/:v:/r/sites/2026T3042Projetdintgration-G6-Animaux/Documents%20partages/Enregistrement%20de%20l%E2%80%99e%CC%81cran%202026-11-08%20a%CC%80%2016.00.01.mov?d=wcfd6ca7b4f644b58b19214afd5596df7&csf=1&web=1&e=SwkE5H)** |
 | Gildas KOCKEROLS | **[À COMPLÉTER]** | | |
 | Gaspard MUNGUIA COCA | **Environnement local Docker Compose (US02)** | | |
 | Lucas DESBEEK | **US33 US34 US36** | | |
