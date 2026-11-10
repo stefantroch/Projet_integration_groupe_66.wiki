@@ -94,25 +94,62 @@ Nous avons passés beaucoup de temps a brainstormer.
 - Retard sur l'US17 en semaine 3 : deux membres sont venus aider, et l'US37 a été décalée en fin de sprint.
 
 ### C. Sprint Review — *Responsable : Stéfan TROCH*
-- **Démo :** prise de photo, photos de référence, prétraitement et génération d'une signature, pipeline CI qui bloque une PR en échec puis la laisse passer une fois corrigée.
-- **US validées :** US09, US10, US15, US16, US17, US06, US28, US37 → **41 points**
-- **US37 :** terminée en fin de sprint (PR [#134](https://github.com/stefantroch/Projet_integration_groupe_66/pull/134) fusionnée le 09/11/2026).
-- **Retour :** le prétraitement est moins fiable quand la luminosité est faible.
+- **Date :** 10/11/2026.
+- **Démo :**
+  - Création de compte, connexion et déconnexion (US05, US06) depuis Expo Go.
+  - Prise de photo dans l'app (US09).
+  - Service de reconnaissance FastAPI : `/predict` renvoie l'espèce et son score (US19).
+  - Modèle ResNet18 entraîné sur nos 5 espèces (lion, tigre, girafe, zèbre, éléphant d'Afrique) : **89,05 %** de bonnes réponses sur le jeu de test (122 images sur 137), 86,86 % en validation (US16).
+  - CI sur les pull requests vers `dev` et `main` : tests du front et de l'API (US37).
+- **Avis du client :** [à compléter]
+
+**Bilan des US du sprint**
+
+| US | Titre | Pts | Résultat |
+| --- | --- | --- | --- |
+| US09 | Prendre une photo | 3 | ✅ Validée |
+| US16 | Entraîner le modèle de reconnaissance | 5 | ✅ Validée |
+| US37 | CI sur les pull requests | 5 | ✅ Validée (PR [#134](https://github.com/stefantroch/Projet_integration_groupe_66/pull/134), 09/11) |
+| US06 | Connexion et déconnexion | 5 | ⏳ PR [#135](https://github.com/stefantroch/Projet_integration_groupe_66/pull/135) fusionnée dans `dev`, issue encore ouverte : critères à vérifier |
+| US15 | Constituer le dataset | 5 | ↪ Reportée au S4 : la girafe n'a que 113 images sur les 200 visées |
+| US10 | Importer une photo de la galerie | 5 | ↪ Reportée au S4 |
+| US28 | Remplir le référentiel (seed) | 5 | ↪ Non démarrée, reportée au S4 |
+| US17 | Signatures des photos de référence | 8 | ✖ Abandonnée : moteur OpenCV remplacé par le modèle IA (révision du backlog du 05/11) |
+
+**Livré en avance (prévu au S4, non compté dans la vélocité) :** US19 — service FastAPI (3 pts) et US46 — sécuriser les machines (3 pts, fermée à la review).
+
+**Décisions prises en review**
+- **US14 :** Grégory et Lucas valident ensemble les 5 animaux intégrés dans l'app. Ils doivent correspondre aux 5 classes du modèle et au seed (US28).
+- **Badges (US33, US34, US36) :** restent en cours au S4. La PR [#133](https://github.com/stefantroch/Projet_integration_groupe_66/pull/133) apporte la liste des badges, la progression globale et l'écran « Succès », mais pas encore l'attribution automatique, la progression par famille ni l'administration des badges. Retour détaillé en commentaire de la PR.
+- **Élément électronique :** l'équipe choisit la **borne d'enclos** (option B) : une borne ESP32 avec écran, LED et buzzer réagit quand l'animal de son enclos est capturé. Nouvel epic [E10](https://github.com/stefantroch/Projet_integration_groupe_66/issues/140) : [US49](https://github.com/stefantroch/Projet_integration_groupe_66/issues/137) au S4, [US50](https://github.com/stefantroch/Projet_integration_groupe_66/issues/138) et [US51](https://github.com/stefantroch/Projet_integration_groupe_66/issues/139) au S5.
+- **Planning :** les milestones sont recalées sur les dates réelles (S4 jusqu'au 24/11, S5 jusqu'au 06/12).
 
 ### D. Sprint Retrospective — *Responsable :  Stéfan Troch*
-- **Vélocité prévue / réalisée :** 41 / **41**
-- **Point de contrôle :** 41 ≥ 35, on garde les bonus du sprint 6.
-- **Positif :** entraide dans l'équipe, board GitHub tenu à jour.
-- **À améliorer :** l'US17 était sous-estimée.
-- **Action :** découper les grosses US avant de les estimer et viser environ 30 points au sprint 4.
+- **Vélocité prévue / réalisée :** 41 / **13** (US09, US16, US37). Sans US17, abandonnée suite au changement de moteur, l'engagement réel était de 33 points.
+- **Point de contrôle :** 13 < 35, les bonus du sprint 6 (US44, US48) sont mis en attente.
+- **Positif :**
+  - La partie la plus risquée avance bien : le modèle IA est entraîné, évalué et servi par une API.
+  - La CI est en place sur les pull requests.
+  - L'infra a pris de l'avance (US46 terminée, US19 livrée).
+- **À améliorer :**
+  - Les grosses PR ont été fusionnées le dernier jour (#134, #135 et #136 le 09/11), ce qui laisse peu de temps pour tester et valider.
+  - Les fusions se font vers `dev`, donc les `Closes #…` ne ferment pas les issues automatiquement et le tableau prend du retard.
+  - Certaines US n'avaient pas d'assigné (US15, US16) jusqu'à la review.
+  - L'estimation du sprint reposait sur l'ancien backlog (moteur OpenCV).
+- **Actions :**
+  - Chaque US est assignée dès le planning.
+  - On fait de petites PR tout au long du sprint.
+  - On ferme l'issue à la main lors de la fusion dans `dev`.
+  - On fusionne `dev` dans `main` à chaque fin de sprint.
+  - Au S4, on traite d'abord le chemin critique (US28 → US11 → US20 → US22).
 ---
 
-## Sprint 4 — 2 au 15 novembre 2026
+## Sprint 4 — 11 au 24 novembre 2026
 
 **Objectif :** la photo est identifiée de bout en bout (seed, service IA, seuil, `POST /api/captures`), la collection s'affiche, l'infra 2 machines est sécurisée et en HTTPS.
 
 ### A. Sprint Planning Meeting — *Responsable : Grégory LY*
-- **US prévues :** US28 (3), US14 (2), US19 (3), US11 (5), US20 (5), US22 (3), US45 (3), US46 (3), US04 (5) → **32 points**
+- **US prévues :** US28 (3), US14 (2), US11 (5), US20 (5), US22 (3), US45 (3), US04 (5), US49 (5) + reports du S3 : US10 (2), US15 (3) → **36 points** (US19 et US46 terminées au S3)
 - **[À COMPLÉTER]**
 
 ### B. Daily Scrum — *Responsable : Gildas KOCKEROLS*
@@ -122,17 +159,17 @@ Nous avons passés beaucoup de temps a brainstormer.
 **[À COMPLÉTER]**
 
 ### D. Sprint Retrospective — *Responsable : Lucas DESBEEK*
-- **Vélocité prévue / réalisée :** 32 / **[À COMPLÉTER]**
+- **Vélocité prévue / réalisée :** 36 / **[À COMPLÉTER]**
 - **[À COMPLÉTER]**
 
 ---
 
-## Sprint 5 — 16 au 29 novembre 2026
+## Sprint 5 — 25 novembre au 6 décembre 2026
 
 **Objectif :** MVP complet : nouvel animal, déjà vu, échec, fiche, mes photos, badges ; IA sur la machine Linux, déploiement continu, supervision.
 
 ### A. Sprint Planning Meeting — *Responsable : Benjamin JUNION*
-- **US prévues :** US12 (5), US42 (3), US13 (3), US34 (5), US26 (3), US23 (3), US47 (3), US38 (5), US39 (3) → **33 points**
+- **US prévues :** US12 (5), US42 (3), US13 (3), US34 (5), US26 (3), US23 (3), US47 (3), US38 (5), US39 (3), US50 (2), US51 (3) → **38 points**
 - **[À COMPLÉTER]**
 
 ### B. Daily Scrum — *Responsable : Stéfan TROCH*
@@ -142,12 +179,12 @@ Nous avons passés beaucoup de temps a brainstormer.
 **[À COMPLÉTER]**
 
 ### D. Sprint Retrospective — *Responsable : Gaspard MUNGUIA COCA*
-- **Vélocité prévue / réalisée :** 33 / **[À COMPLÉTER]**
+- **Vélocité prévue / réalisée :** 38 / **[À COMPLÉTER]**
 - **[À COMPLÉTER]**
 
 ---
 
-## Sprint 6 — 30 novembre au 13 décembre 2026
+## Sprint 6 — 7 au 13 décembre 2026
 
 **Objectif :** application complète, bonus si le temps le permet, préparation de la présentation. Gel des fonctionnalités le vendredi 11 décembre, répétition le 14, présentation le 15.
 

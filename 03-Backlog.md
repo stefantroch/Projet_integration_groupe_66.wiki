@@ -32,6 +32,7 @@ Chaque US est une issue GitHub au format de l'équipe (description, maquettes, c
 | 5 | [E9 — Infrastructure, réseau et exploitation](https://github.com/stefantroch/Projet_integration_groupe_66/issues/69) | 2 machines, HTTPS, déploiement continu, supervision, sauvegardes | Volet admin système |
 | 6 | [E2 — Comptes et sécurité](https://github.com/stefantroch/Projet_integration_groupe_66/issues/62) | S'inscrire, rester connecté, contrôler ses données | En cours |
 | — | E1 — Socle | Dépôt, Docker Compose, VM Proxmox | Terminé |
+| 7 | [E10 — Borne d'enclos](https://github.com/stefantroch/Projet_integration_groupe_66/issues/140) | Une borne électronique devant l'enclos réagit quand son animal est capturé | Décidé en review S3 |
 | — | [E7 — Bonus : pour aller plus loin](https://github.com/stefantroch/Projet_integration_groupe_66/issues/67) | Back-office web, missions, quiz, plus d'espèces… | Si le temps le permet |
 
 L'ancien E6 « Fiches éducatives » est fusionné dans E5.
@@ -46,19 +47,20 @@ L'ancien E6 « Fiches éducatives » est fusionné dans E5.
 | — | US05 | Création de compte | E2 | front, back | Haute | 3 | S2 | ✅ |
 | — | US09 | Prendre une photo | E3 | front | Haute | 3 | S3 | ✅ |
 | — | US37 | CI sur les pull requests | E9 | infra | Indirecte | 5 | S3 | ✅ |
-| 10 | US06 | Connexion et déconnexion | E2 | front, back | Haute | 5 | S3 | En cours |
-| 12 | US10 | Importer une photo de la galerie | E3 | front | Haute | 2 | S3 | En cours |
-| 14 | US15 | Constituer le dataset | E4 | ia | Indirecte | 3 | S3 | À clôturer |
-| 16 | US16 | Entraîner le modèle de reconnaissance | E4 | ia | Indirecte | 5 | S3 | À clôturer |
+| 10 | US06 | Connexion et déconnexion | E2 | front, back | Haute | 5 | S3 | À valider |
+| 12 | US10 | Importer une photo de la galerie | E3 | front | Haute | 2 | S4 | Reportée |
+| 14 | US15 | Constituer le dataset | E4 | ia | Indirecte | 3 | S4 | Reportée (girafe 113/200) |
+| — | US16 | Entraîner le modèle de reconnaissance | E4 | ia | Indirecte | 5 | S3 | ✅ |
 | 20 | US28 | Remplir le référentiel (seed) | E5 | back | Indirecte | 3 | S4 | |
-| 22 | US14 | Définir la liste des espèces partagée | E4 | ia, back | Indirecte | 2 | S4 | |
-| 24 | US19 | Service de reconnaissance (FastAPI) | E4 | ia, infra | Indirecte | 3 | S4 | |
+| 22 | US14 | Définir la liste des espèces partagée | E4 | ia, back | Indirecte | 2 | S4 | En cours |
+| — | US19 | Service de reconnaissance (FastAPI) | E4 | ia, infra | Indirecte | 3 | S3 | ✅ |
 | 26 | US11 | Envoyer la photo et identifier l'animal | E3 | front, back | Haute | 5 | S4 | |
 | 28 | US20 | Évaluer le modèle et fixer le seuil de confiance | E4 | ia, back | Indirecte | 5 | S4 | |
 | 30 | US22 | Afficher ma collection | E5 | front, back | Haute | 3 | S4 | |
 | 32 | US45 | Concevoir l'architecture des 2 machines | E9 | infra | Indirecte | 3 | S4 | |
-| 34 | US46 | Sécuriser les machines | E9 | infra | Indirecte | 3 | S4 | |
+| — | US46 | Sécuriser les machines | E9 | infra | Indirecte | 3 | S3 | ✅ |
 | 36 | US04 | HTTPS via reverse proxy | E9 | infra, front | Indirecte | 5 | S4 | |
+| 38 | US49 | Borne : réagir à une capture | E10 | électronique | Moyenne | 5 | S4 | |
 | 40 | US12 | Débloquer un nouvel animal | E3 | front, back | Haute | 5 | S5 | |
 | 42 | US42 | Animal déjà découvert : ajouter ma photo | E3 | front, back | Haute | 3 | S5 | |
 | 44 | US13 | Gérer l'échec d'identification | E3 | front, back | Moyenne | 3 | S5 | |
@@ -68,6 +70,8 @@ L'ancien E6 « Fiches éducatives » est fusionné dans E5.
 | 52 | US47 | Héberger le service IA sur la machine Linux | E9 | infra, ia | Indirecte | 3 | S5 | |
 | 54 | US38 | Déploiement continu | E9 | infra | Indirecte | 5 | S5 | |
 | 56 | US39 | Supervision et alertes | E9 | infra, back | Indirecte | 3 | S5 | |
+| 58 | US50 | Prévenir la borne d'un déblocage | E10 | back | Moyenne | 2 | S5 | |
+| 59 | US51 | Borne : compteurs du jour et anecdote | E10 | électronique, back | Basse | 3 | S5 | |
 | 60 | US24 | Supprimer une de mes photos | E5 | front, back | Moyenne | 2 | S6 | |
 | 62 | US08 | Profil et suppression du compte (RGPD) | E2 | front, back | Moyenne | 3 | S6 | |
 | 64 | US43 | Voir mes succès | E8 | front | Moyenne | 3 | S6 | |
@@ -75,7 +79,7 @@ L'ancien E6 « Fiches éducatives » est fusionné dans E5.
 | 68 | US36 | Configurer les badges sans redéployer | E8 | back | Basse | 5 | S6 | En cours |
 | 70 | US40 | Sauvegardes et restauration | E9 | infra | Indirecte | 5 | S6 | |
 
-**Charge restante : fin S3 15 pts · S4 32 pts · S5 33 pts · S6 21 pts (sprint d'une semaine, gel le 11/12).**
+**Charge restante (après la review S3) : S4 36 pts · S5 38 pts · S6 21 pts (sprint d'une semaine, gel le 11/12). Vélocité réalisée au S3 : 13 pts.**
 
 ### Bonus (prio C, seulement si le MVP est terminé)
 
