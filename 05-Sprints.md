@@ -154,10 +154,17 @@ _À compléter_
 
 ### A. Planning — *Benjamin JUNION*
 - **US :** US12 (5), US42 (3), US13 (3), US34 (5), US26 (3), US23 (3), US47 (3), US38 (5), US39 (3), US50 (2), US51 (3) → **38 pts**
+- **Reports du S4 :** US11, US15, US20, US49
 - _À compléter_
 
 ### B. Daily — *Stéfan TROCH*
-_À compléter_
+
+**01/12/2026**
+- Quelques soucis avec l'outil IA, réglés.
+- Nouvelle DA de l'app : thème sombre, police Sora ([#155](https://github.com/stefantroch/Projet_integration_groupe_66/pull/155)), animation de capture ([#157](https://github.com/stefantroch/Projet_integration_groupe_66/pull/157)).
+- Badges OK.
+- Seed de la base enrichi ([#158](https://github.com/stefantroch/Projet_integration_groupe_66/pull/158)).
+- Déploiement en cours.
 
 ### C. Review — *Lucas DESBEEK*
 _À compléter_
