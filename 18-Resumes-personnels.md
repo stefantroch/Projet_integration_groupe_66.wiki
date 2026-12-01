@@ -1,7 +1,5 @@
 # 18. Résumés personnels
 
-Ce point est réalisé via le **questionnaire en ligne** fourni par les enseignants.
+Via le **questionnaire en ligne** des enseignants. _Lien à compléter._
 
-**[À COMPLÉTER : lien vers le questionnaire si utile]**
-
-Rappel de ce que chaque étudiant doit expliquer, concrètement : son rôle dans l'équipe, en quoi il a été utile, ce qu'il a fait, combien de temps il a travaillé, ce qu'il a appris, ce qu'il a apprécié ou pas aimé.
+Chacun y explique : son rôle, son apport, ce qu'il a fait, son temps de travail, ce qu'il a appris, ce qu'il a aimé ou pas.

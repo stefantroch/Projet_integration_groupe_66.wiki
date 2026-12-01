@@ -2,23 +2,43 @@
 
 ## Hébergement
 
-Le backend est hébergé sur le **cluster Proxmox de l'école**, dans deux VM Linux.
+Backend sur 2 machines (schéma : [8. Architecture](08-Architecture)).
 
-| VM | OS | Rôle | Ressources | Adresse |
+| Machine | OS | Rôle | Ressources | Adresse |
 | --- | --- | --- | --- | --- |
-| VM application | **[À COMPLÉTER : Debian 12 / Ubuntu 24.04]** | Docker Compose : reverse proxy, API, PostgreSQL (le service IA tourne sur la machine Linux) | **[À COMPLÉTER : vCPU, RAM, disque]** | **[À COMPLÉTER]** |
-| VM ops | **[À COMPLÉTER]** | Uptime Kuma, sauvegardes, runner GitHub si nécessaire | | |
+| 1 — Proxmox, VM app | _À compléter_ | Docker Compose : reverse proxy, API, PostgreSQL | _À compléter_ | _À compléter_ |
+| 2 — Linux | _À compléter_ | Service IA, Uptime Kuma, sauvegardes, runner GitHub | | |
 
-**Mise en place d'une VM (résumé) :**
-1. Créer la VM depuis le template Proxmox **[À COMPLÉTER : nom du template]**.
-2. Créer un utilisateur non-root et désactiver la connexion SSH par mot de passe.
-3. Activer le pare-feu : `ufw allow 22/tcp && ufw allow 80/tcp && ufw allow 443/tcp && ufw enable`.
+**Mise en place d'une VM :**
+1. Créer la VM depuis le template Proxmox _(nom à compléter)_.
+2. Utilisateur non-root, SSH par mot de passe désactivé.
+3. `ufw allow 22/tcp && ufw allow 80/tcp && ufw allow 443/tcp && ufw enable`
 4. Installer Docker et Docker Compose.
-5. Cloner le dossier `infra/`, créer le fichier `.env`, puis lancer `docker compose up -d`.
+5. Cloner, créer le `.env`, `docker compose up -d`.
 
-**Nom de domaine et certificat :** **[À COMPLÉTER]**
+**Domaine et certificat :** _à compléter._
 
-L'**app mobile** n'est pas hébergée : elle est distribuée via Expo (Expo Go ou build de développement) pour la démonstration, sans publication sur les stores.
+**App mobile :** pas hébergée, distribuée via Expo (Expo Go ou build de dev), pas de store.
+
+## Défense en couches
+
+Chaque couche filtre seule : si l'une cède, les suivantes limitent l'impact.
+
+| Couche | Rôle |
+| --- | --- |
+| Internet | Trafic non fiable (utilisateurs, robots, attaquants), jamais directement vers les applis |
+| Pare-feu Proxmox (`pve-firewall`) | Filtre ports et IP au niveau de l'hyperviseur, non modifiable depuis la VM même compromise |
+| UFW (dans la VM) | N'ouvre que les ports nécessaires |
+| Reverse proxy | Seule entrée vers les applis, termine le HTTPS, route vers le bon service |
+| WAF local (dans le reverse proxy) | Lit les requêtes en clair après HTTPS, bloque injections SQL, XSS, scans |
+| Réseaux Docker | Seul le proxy est exposé ; les API ne sont joignables que via le proxy ; la base que via les API |
+
+**Choix :** pas de cluster multi-nœuds ni de WAF externe : inutile vu le trafic, ajoutables plus tard sans changer l'architecture.
+
+**Limites assumées :**
+- Isolation proxy / API / base par réseaux Docker dans une même VM : plus faible que des VM séparées.
+- Pas de haute disponibilité : compensé par sauvegardes et snapshots.
+- Un WAF ne remplace ni un code sûr ni les mises à jour.
 
 ## Déploiement
 
@@ -32,58 +52,8 @@ flowchart LR
     F --> G[Vérification /health]
 ```
 
-**Retour arrière :** redéployer l'image du commit précédent en modifiant le tag dans `.env`, puis `docker compose up -d`.
+**Retour arrière :** remettre le tag du commit précédent dans `.env`, puis `docker compose up -d`.
 
-**[À COMPLÉTER : captures d'un déploiement réussi, durée moyenne]**
+**Serveur de dev (en place) :** `deploy/deploy-dev.sh` déploie le dernier commit de `dev` validé par la CI : `pg_dump`, migrations, recréation des conteneurs, contrôle de santé.
 
-
-# Choix des technologies
-
-Avant d'aborder les technologies retenues, voici le schéma de l'infrastructure.
-
-
-## Une infrastructure volontairement compacte
-
-L'infrastructure n'est pas de grande taille, et c'est un choix délibéré. Nous n'avons pas mis en place de cluster à plusieurs nœuds : au vu de la taille actuelle de l'application et du faible trafic qu'elle génère, ce serait superflu. Un seul serveur limite la complexité, le coût et la maintenance, tout en laissant la possibilité de faire évoluer l'architecture si la charge augmente.
-
-Un WAF externe a également été envisagé. Il n'est pas obligatoire, ni même utile à ce stade, et pourra être ajouté plus tard sans modifier le reste de l'architecture. Tel que l'infrastructure est conçue aujourd'hui, la protection repose sur le pare-feu de Proxmox, sur UFW, sur le reverse proxy et sur un WAF local.
-
-## Les couches de l'infrastructure
-
-Le schéma met en évidence plusieurs couches successives. Chacune filtre le trafic indépendamment des autres : si l'une est contournée ou mal configurée, les suivantes limitent l'impact.
-
-### Internet
-
-Internet représente le trafic extérieur à l'infrastructure, c'est-à-dire l'ensemble des requêtes envoyées par les utilisateurs, mais aussi par des robots et des attaquants potentiels. Ce trafic est considéré comme non fiable : il ne doit jamais atteindre directement les applications.
-
-### Proxmox
-
-Le trafic entrant est d'abord filtré par le pare-feu intégré de Proxmox (`pve-firewall`). Ce pare-feu s'exécute au niveau de l'hyperviseur, donc en dehors de la machine virtuelle : ses règles ne peuvent pas être modifiées depuis la VM, même si celle-ci est compromise. Il filtre les flux entrants et sortants selon les ports et les adresses IP, et ne laisse passer vers la VM que le trafic web légitime.
-
-Ce filtrage ne regarde que le niveau réseau (ports et adresses IP) et pas le contenu des requêtes. Il reste donc nécessaire d'inspecter ce contenu dans une couche supérieure, ce qui est le rôle du WAF.
-
-### Machine virtuelle
-
-Une fois filtré par le pare-feu Proxmox, le trafic arrive dans la machine virtuelle et traverse trois éléments successifs :
-
-1. **UFW**, un second pare-feu réseau, interne à la VM, qui n'ouvre que les ports strictement nécessaires.
-2. **Le reverse proxy**, seul point d'entrée vers les applications. Il termine le chiffrement HTTPS et achemine chaque requête vers le bon service.
-3. **Un WAF local**, intégré au reverse proxy. Il analyse le contenu des requêtes HTTP après le déchiffrement HTTPS, ce qui lui permet de détecter et de bloquer les injections SQL, les attaques XSS, les scans de robots à la recherche de failles, etc.
-
-Le WAF doit se placer au niveau du reverse proxy car c'est à cet endroit seulement que les requêtes sont lisibles en clair.
-
-### Réseaux Docker
-
-Dans la machine virtuelle, les applications et la base de données s'exécutent dans des conteneurs Docker répartis sur des réseaux distincts :
-
-- **Le reverse proxy** est le seul composant exposé vers l'extérieur.
-- **Les API** ne sont joignables que par l'intermédiaire du reverse proxy.
-- **La base de données** n'est joignable que par les API. Elle n'est accessible ni depuis le reverse proxy, ni depuis internet.
-
-Les requêtes d'un utilisateur ne parviennent donc à la base de données qu'en passant dans l'ordre par le pare-feu Proxmox, UFW, le reverse proxy avec son WAF, puis une API.
-
-## Limites assumées
-
-- L'isolation entre le reverse proxy, les API et la base de données repose sur les réseaux Docker au sein d'une même machine virtuelle. Elle est moins forte qu'une séparation en machines virtuelles distinctes, qui pourra être envisagée si le projet grandit.
-- Avec un seul serveur, il n'y a pas de haute disponibilité : ce risque est compensé par des sauvegardes régulières et des snapshots de la VM.
-- Un WAF protège contre les attaques connues, mais ne remplace ni la sécurisation du code ni la mise à jour régulière des composants.
+_À compléter : captures d'un déploiement réussi, durée moyenne._

@@ -1,29 +1,24 @@
-# 20. Vidéo et screenshots du projet
+# 20. Vidéo et screenshots
 
-## Vidéo commune (2 à 3 minutes)
+## Vidéo commune (2–3 min)
 
-**[À COMPLÉTER : lien Teams]**
+_Lien Teams à compléter._
 
-Proposition de déroulé :
-
-| Durée | Contenu |
+| Temps | Contenu |
 | --- | --- |
-| 0:00 – 0:20 | Le problème : on croise un animal, on ne sait pas ce que c'est |
-| 0:20 – 1:20 | Démo : photo → « Nouvel animal ! » → badge → collection → fiche |
-| 1:20 – 2:00 | Sous le capot : modèle d'IA entraîné par l'équipe, architecture Docker sur 2 machines (Proxmox + Linux) |
-| 2:00 – 2:30 | Points forts et chiffres (taux de réussite, nombre d'espèces) |
+| 0:00–0:20 | Le problème : on croise un animal sans savoir ce que c'est |
+| 0:20–1:20 | Démo : photo → « Nouvel animal ! » → badge → collection → fiche |
+| 1:20–2:00 | Sous le capot : notre modèle d'IA, Docker sur 2 machines |
+| 2:00–2:30 | Points forts et chiffres (précision, nombre d'espèces) |
 
 ## Screenshots (5 à 15)
 
-**[À COMPLÉTER]** Suggestions :
-
-1. Écran d'accueil
+_À compléter._ Idées :
+1. Accueil
 2. Prise de photo
-3. Écran « Nouvel animal ! » avec un badge gagné
-4. Animation « Nouvelle espèce ! »
-5. Collection avec animaux débloqués et silhouettes
-6. Fiche espèce
-7. Écran d'échec avec conseils
-8. Uptime Kuma : supervision des 2 machines
-9. Pipeline GitHub Actions vert
-10. Tableau de bord de supervision
+3. « Nouvel animal ! » avec badge
+4. Collection (débloqués et silhouettes)
+5. Fiche espèce
+6. Écran d'échec
+7. Uptime Kuma (2 machines)
+8. Pipeline GitHub Actions vert

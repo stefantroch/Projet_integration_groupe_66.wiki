@@ -2,72 +2,58 @@
 
 ## Stratégie
 
-| Niveau | Quoi | Outil | Lancé | État |
+| Niveau | Quoi | Outil | Quand | État |
 | --- | --- | --- | --- | --- |
-| Analyse statique | Lint et cohérence des types | oxlint (API) · Expo/ESLint + `tsc --noEmit` (app) | À chaque PR (CI) | ✅ En place |
-| A. Unitaires | Modules et services NestJS (animaux, badges…), puis règles des badges | Vitest (API) · pytest (service IA) | À chaque PR (CI) | ✅ API · 🔄 à étendre |
-| Couverture | Pourcentage de code testé | `vitest --coverage` · `pytest-cov` | À chaque PR | 🔄 Prévu |
-| B. Intégration | API + base PostgreSQL réelle ; API ↔ service IA (simulé, puis réel) | `node:test` + PostgreSQL dans la CI · vérification du chargement de l'API IA | À chaque PR (CI) | ✅ Authentification · 🔄 captures |
-| C. End-to-end | Parcours complet dans l'app : photo → nouvel animal → collection → fiche | Maestro **[À VALIDER]** | Avant chaque review | 🔄 Prévu |
-| D. Physiques | Vraies photos prises sur le terrain, sur Android et iPhone | Manuel, checklist | Fin de chaque sprint | 🔄 Prévu |
-| Modèle IA | Précision top 1 / top 3 sur le jeu de test ; fausses acceptations sur un jeu hors catalogue | Script `evaluate.py` (US20) | À chaque nouvelle version du modèle | 🔄 Prévu |
+| Statique | Lint, types | oxlint (API) · Expo ESLint + `tsc --noEmit` (app) | Chaque PR | ✅ |
+| A. Unitaires | Modules NestJS, puis règles des badges | Vitest (API) · pytest (IA) | Chaque PR | ✅ API · 🔄 à étendre |
+| Couverture | % de code testé | `vitest --coverage` · `pytest-cov` | Chaque PR | 🔄 |
+| B. Intégration | API + vraie PostgreSQL ; API ↔ IA | `node:test` + PostgreSQL en CI | Chaque PR | ✅ auth · 🔄 captures |
+| C. End-to-end | Photo → nouvel animal → collection → fiche | Maestro _(à valider)_ | Avant chaque review | 🔄 |
+| D. Physiques | Vraies photos sur Android et iPhone | Manuel, checklist | Fin de sprint | 🔄 |
+| Modèle IA | Top 1 / top 3, fausses acceptations hors catalogue | `evaluate.py` (US20) | Chaque version du modèle | 🔄 |
 
-**Objectif de couverture :** 60 % sur l'API et le service IA d'ici la fin du projet.
+**Objectif de couverture :** 60 % sur l'API et l'IA.
 
-## Tests automatiques dans la CI (US37)
+**CI :** 3 jobs à chaque PR, fusion bloquée si un échoue. Détail : [12. DevOps](12-DevOps-CICD).
+_À compléter : capture d'un pipeline vert._
 
-À chaque pull request vers `dev` ou `main`, GitHub Actions lance 3 jobs en parallèle ; la fusion vers `dev` est bloquée si l'un d'eux échoue. Détail du pipeline : page [12. DevOps, CI/CD](12-DevOps-CICD).
+## A. Unitaires et couverture
 
-| Partie | Ce qui est vérifié |
-| --- | --- |
-| API (`backend/`) | Lint oxlint, tests unitaires Vitest, test d'intégration de l'authentification sur PostgreSQL |
-| App (`frontend/my-app/`) | Lint Expo/ESLint, vérification des types TypeScript |
-| Service IA (`ai-recognition/`) | Installation des dépendances (PyTorch CPU), chargement de l'API FastAPI |
-
-**[À COMPLÉTER : capture d'un pipeline vert]**
-
-## A. Tests unitaires et couverture
-
-Fichiers `*.spec.ts` dans `backend/src/`, lancés par `npm run test` (Vitest) :
+`backend/src/**/*.spec.ts`, lancés par `npm run test` :
 
 | Fichier | Vérifie |
 | --- | --- |
 | `app/app.controller.spec.ts` | Le contrôleur principal répond |
-| `animaux/animaux.controller.spec.ts` · `animaux.service.spec.ts` | Le module animaux s'instancie avec ses dépendances |
-| `badges/badges.controller.spec.ts` · `badges.service.spec.ts` | Le module badges s'instancie avec ses dépendances |
+| `animaux/animaux.controller.spec.ts` · `animaux.service.spec.ts` | Le module animaux s'instancie |
+| `badges/badges.controller.spec.ts` · `badges.service.spec.ts` | Le module badges s'instancie |
 
-Ces tests seront complétés avec la logique métier (attribution des badges, limite de 5 photos par animal…) au fil des sprints.
-**[À COMPLÉTER : capture du rapport de couverture (`npm run test:cov`)]**
+À compléter avec la logique métier (badges, limite de 5 photos).
+_À compléter : rapport de couverture (`npm run test:cov`)._
 
-## B. Tests d'intégration
+## B. Intégration
 
-**Authentification** — `backend/test/auth.integration.mjs`, lancé par `npm run test:auth` (en local et dans la CI) :
+**Authentification** (`backend/test/auth.integration.mjs`, `npm run test:auth`) : base temporaire → migrations → inscription (mot de passe jamais en clair) → connexion et session → origine non autorisée refusée (403) → suppression de la base.
 
-1. crée une base PostgreSQL temporaire (jamais la base de l'application) ;
-2. applique les migrations Prisma et Better Auth ;
-3. inscrit un utilisateur et vérifie qu'il est bien créé dans la table `utilisateur`, sans mot de passe en clair ;
-4. vérifie la connexion par mot de passe et la session ;
-5. vérifie qu'une requête venant d'une origine non autorisée est refusée (403) ;
-6. supprime la base temporaire.
+**API ↔ IA :** _à compléter (US11, US19)._
 
-**API ↔ service IA :** **[À COMPLÉTER avec US11/US19]**
+## C. End-to-end
 
-## C. Tests end-to-end
-**[À COMPLÉTER]**
+_À compléter_
 
-## D. Tests physiques
+## D. Physiques
 
 | Date | Téléphone | Scénario | Résultat |
 | --- | --- | --- | --- |
-| **[À COMPLÉTER]** | | Photo d'un pigeon en extérieur, lumière naturelle | |
+| _À compléter_ | | | |
 
-## Évaluation du modèle de reconnaissance
+## Évaluation du modèle
 
 | Version | Date | Top 1 | Top 3 | Temps moyen | Remarques |
 | --- | --- | --- | --- | --- | --- |
-| v1 | **[À COMPLÉTER]** | | | | |
+| v1 | Sprint 3 | 89,05 % (test) | | | 5 espèces, 122/137 ; 86,86 % en validation |
 
-Objectif **[À COMPLÉTER avec US20]** : précision top 1 sur le jeu de test, et taux de fausses acceptations au seuil de confiance choisi.
+Objectif (US20) : _à compléter_ (top 1 et taux de fausses acceptations au seuil choisi).
 
 ## E. Bilan
-**[À COMPLÉTER en fin de projet : tests réalisés, quand, comment, de quel type, votre point de vue]**
+
+_À compléter en fin de projet._

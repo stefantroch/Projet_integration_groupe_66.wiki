@@ -1,59 +1,48 @@
 # 16. Manuel d'installation
 
-> Commandes prévues, **à vérifier et ajuster** quand le code existe.
-
 ## Prérequis
 
-| Outil | Version |
-| --- | --- |
-| Git | récent |
-| Docker Desktop (Windows / macOS) ou Docker Engine (Linux) | récent, avec Docker Compose |
-| Node.js | **[À COMPLÉTER : version LTS utilisée]** |
-| Application Expo Go | sur un téléphone Android ou iOS |
+- Git
+- Docker Desktop (Windows, macOS) ou Docker Engine (Linux), avec Compose
+- Expo Go sur un téléphone Android ou iOS
 
 ## 1. Récupérer le projet
 
 ```bash
 git clone https://github.com/stefantroch/Projet_integration_groupe_66.git
-cd REPO
+cd Projet_integration_groupe_66
 ```
 
 ## 2. Configurer
 
 ```bash
-cp .env.example .env
+cp backend/.env.example backend/.env
 ```
-Renseigner au minimum `DATABASE_URL` et `FRONTEND_ORIGINS` (voir `backend/.env.example`). Placer le modèle `best_model.pth` dans `ai-recognition/checkpoints/`.
 
-## 3. Lancer le backend
+Renseigner au minimum `FRONTEND_ORIGINS` (voir `backend/.env.example`). Placer `best_model.pth` dans `ai-recognition/checkpoints/`.
+
+## 3. Lancer
 
 ```bash
 EXPO_HOST_IP=<ip-du-pc> docker compose -f compose.dev.yml up -d --build
 ```
-Démarre : PostgreSQL, API, app Expo et service IA.
 
-## 4. Initialiser les données
+Démarre PostgreSQL, l'API, l'app Expo et le service IA. `EXPO_HOST_IP` = IP du PC sur le réseau local (pas `localhost`), pour que le téléphone joigne l'API et Metro.
 
-```bash
-docker compose -f compose.dev.yml exec backend npm run seed   # animaux, fiches et badges (US28)
-docker compose -f compose.dev.yml exec backend npm run create-admin   # premier administrateur (US36)
-```
-**[À COMPLÉTER : noms exacts des scripts]**
-
-## 5. Lancer l'app mobile
+## 4. Remplir la base
 
 ```bash
-cd mobile
-npm install
-npx expo start
+docker compose -f compose.dev.yml exec backend npm run db:seed
 ```
-Scanner le QR code avec Expo Go. Sur un téléphone réel, `EXPO_PUBLIC_API_URL` doit pointer vers l'adresse IP du PC sur le réseau local, pas vers `localhost`.
+
+## 5. Ouvrir l'app
+
+Scanner avec Expo Go le QR code affiché par `docker compose -f compose.dev.yml logs -f frontend`.
 
 ## 6. Vérifier
 
 | Service | URL |
 | --- | --- |
-| API | http://localhost:3000/api **[À VÉRIFIER : port]** |
-| Documentation API | http://localhost:3000/api/docs |
-| Web app admin | http://localhost:5173 **[À VÉRIFIER]** |
-| Service IA (santé) | http://localhost:8000/health |
+| API | http://localhost:3000 |
+| Swagger | http://localhost:3000/api/docs |
+| Service IA | http://localhost:8000/health |

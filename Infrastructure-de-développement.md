@@ -1,35 +1,17 @@
-# Frontend
+# Infrastructure de développement
 
-**React Native + Expo**
+## Serveur de dev
 
-Pour initialiser le développement avec expo sur sa machine locale : https://docs.expo.dev/get-started/set-up-your-environment/?platform=ios&device=physical
+VM Linux sur Proxmox ([console](https://pve.gregly.ovh/#v1:0:=qemu%2F102:4:::::8::)), conteneurs Docker : front, back, PostgreSQL (volume persistant), service IA.
 
-Lancer le server expo : 
+`deploy/deploy-dev.sh` déploie le dernier commit de `dev` validé par la CI : sauvegarde `pg_dump`, migrations, recréation des conteneurs, contrôle de santé.
 
-* web : npm run web
-* iOS : npm run ios
-* android : npm run android
+## Sans Docker
 
-# Backend
+| Partie | Stack | Commande |
+| --- | --- | --- |
+| Front | React Native + Expo ([setup](https://docs.expo.dev/get-started/set-up-your-environment/)) | `npm run web` · `npm run ios` · `npm run android` |
+| Back | NestJS + Prisma | `npm run start:dev` |
+| Base | PostgreSQL | — |
 
-**NestJS + Prisma ORM 8**
-
-lancer le server backend : 
-
-* npm run start:dev
-
-
-
-# db : PostgreSql
-
-
-
-# WorkFlow en développement 
-
-## Déploiement de l'app sur le serveur de développement 
-
-A chaque push d'un développeur, le front, le back et la db sont déployés dans un container distinct sur le serveur de développement.
-
-- Un dockerfile permet de conteneuriser le frontend
-- Un dockerfile permet de conteneuriser le backend
-- Un docker compose lance les 2 dockerfile + un conteneur postgresql, il crée également un volume permettant de garder les données du conteneur postgresql.
+Avec Docker : [16. Installation](16-Manuel-installation).

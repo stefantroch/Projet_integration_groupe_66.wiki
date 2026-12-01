@@ -2,38 +2,31 @@
 
 ## A. Description du client
 
-**[À COMPLÉTER]** : qui est le client (enseignant, organisme partenaire, client fictif…), son activité, ses attentes et son interlocuteur principal.
+_À compléter : qui (enseignant, partenaire, client fictif), activité, attentes, interlocuteur._
 
 ## B. Utilisateurs cibles
 
-| Type d'utilisateur | Description | Besoins principaux |
+| Type | Qui | Besoin |
 | --- | --- | --- |
-| **Explorateur** (grand public) | Familles, promeneurs, randonneurs, curieux de nature, élèves | Identifier rapidement un animal croisé, garder une trace de ses découvertes, apprendre quelque chose |
-| **Administrateur** | Membre de l'équipe ou du client qui gère le contenu | Tenir à jour les fiches et les badges, gérer les comptes |
+| **Explorateur** | Familles, promeneurs, randonneurs, élèves | Identifier vite un animal, garder une trace, apprendre |
+| **Administrateur** | Équipe ou client | Tenir à jour fiches, badges et comptes |
 
-### Personas
-
-**Léa, 34 ans, maman de deux enfants.** Elle se promène en forêt le week-end. Ses enfants veulent savoir quel est l'oiseau qu'ils viennent de voir. Elle veut une réponse en quelques secondes et une app ludique qui motive les enfants à observer.
-
-**Marc, 58 ans, randonneur.** Il photographie beaucoup d'animaux pendant ses randonnées et veut identifier ses photos une fois rentré, depuis sa galerie, et retrouver où et quand il les a prises.
+**Personas**
+- **Léa, 34 ans, maman de deux enfants.** Balades en forêt le week-end. Veut une réponse en quelques secondes et une app qui motive ses enfants à observer.
+- **Marc, 58 ans, randonneur.** Photographie beaucoup. Veut identifier ses photos depuis sa galerie une fois rentré.
 
 ## C. Réunions avec le client
 
 | Date | Durée | Présents | Objet | Compte rendu |
 | --- | --- | --- | --- | --- |
-| **[À COMPLÉTER]** | | | | |
+| _À compléter_ | | | | |
 
-### Questions préparées pour la première réunion
-
-1. Quel public visez-vous en priorité : enfants, familles, passionnés ?
-2. Quelles espèces la collection doit-elle couvrir (région, nombre, catégories) ?
-3. L'application doit-elle fonctionner sans connexion Internet sur le terrain ?
-4. Un zoo partenaire serait-il intéressé (missions, fiches validées par ses soigneurs) ?
-5. Qui rédigera et validera les fiches éducatives ?
-6. Quelles plateformes sont indispensables : Android, iOS, les deux ?
-7. Quelles données personnelles sommes-nous autorisés à conserver (photos, localisation) ?
-8. Comment jugerez-vous que le projet est réussi le 15 décembre ?
-
-### Comptes rendus
-
-**[À COMPLÉTER après chaque réunion]** : décisions prises, réponses obtenues, actions à mener, impact sur le backlog.
+**Questions à poser :**
+1. Public prioritaire : enfants, familles, passionnés ?
+2. Quelles espèces (région, nombre) ?
+3. Usage hors connexion nécessaire ?
+4. Intérêt d'un zoo partenaire (missions, fiches validées) ?
+5. Qui rédige et valide les fiches ?
+6. Android, iOS ou les deux ?
+7. Quelles données personnelles peut-on garder (photos, localisation) ?
+8. Critère de réussite au 15 décembre ?

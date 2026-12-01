@@ -1,16 +1,15 @@
 # 3. Backlog
 
-**Outil :** [GitHub Project](https://github.com/users/stefantroch/projects/3/views/1)
-Chaque US est une issue GitHub au format de l'équipe (description, maquettes, critères de validation, prérequis, infos techniques, tâches techniques **par couche**). Chaque epic est une issue parente ; ses US y sont rattachées comme sous-issues.
+**Outil :** [GitHub Project](https://github.com/users/stefantroch/projects/3/views/1). 1 US = 1 issue (format de l'équipe, tâches par couche). 1 epic = 1 issue parente, ses US en sous-issues.
 
-> Backlog révisé le 5 novembre 2026 (sprint 3) pour coller à ce que nous développons réellement : reconnaissance par un **modèle d'IA entraîné par l'équipe** (le moteur OpenCV « sans IA » est abandonné, voir la rétrospective du sprint 2), déblocage automatique, 5 photos maximum par animal, badges dans le MVP, administration système sur 2 machines.
+Révisé le 5/11/2026 : moteur OpenCV « sans IA » abandonné au profit de notre modèle d'IA, déblocage automatique, 5 photos max par animal, badges dans le MVP, admin système sur 2 machines.
 
-**Conventions :**
-- **Code unique** : `USxx` (identifiant stable, repris dans le titre de l'issue, les branches et les commits).
-- **Priorité MoSCoW** : `prio:M` (MVP), `prio:S` (souhaitable), `prio:C` (bonus, coupé en premier). Ordre fin dans le champ « Priority » du Project (1 à 100, le plus petit est le plus prioritaire).
-- **Couches** : labels `couche:front` (app Expo), `couche:back` (API NestJS + Prisma), `couche:ia` (modèle + FastAPI), `couche:infra` (administration système et réseau). Chaque issue liste ses tâches par couche.
-- **Complexité** : story points en Fibonacci (1, 2, 3, 5, 8, 13), estimés en planning poker. Étalon : US05 = 3 points.
-- **Valeur client** : *Haute* (cœur de l'expérience), *Moyenne* (utile), *Basse* (confort ou bonus), *Indirecte* (tâche technique nécessaire mais invisible pour l'utilisateur).
+**Conventions**
+- **Code** `USxx`, repris dans le titre de l'issue, les branches et les commits.
+- **Priorité** MoSCoW : `prio:M` (MVP), `prio:S` (souhaitable), `prio:C` (bonus). Ordre fin : champ *Priority* (1 à 100, petit = prioritaire).
+- **Couches** : `couche:front` (Expo), `couche:back` (NestJS + Prisma), `couche:ia` (modèle + FastAPI), `couche:infra` (système et réseau).
+- **Points** : Fibonacci (1 à 13), planning poker. Étalon : US05 = 3.
+- **Valeur** : Haute (cœur), Moyenne (utile), Basse (bonus), Indirecte (technique, invisible pour l'utilisateur).
 
 ## A. Types d'utilisateurs
 
@@ -35,7 +34,7 @@ Chaque US est une issue GitHub au format de l'équipe (description, maquettes, c
 | 7 | [E10 — Borne d'enclos](https://github.com/stefantroch/Projet_integration_groupe_66/issues/140) | Une borne électronique devant l'enclos réagit quand son animal est capturé | Décidé en review S3 |
 | — | [E7 — Bonus : pour aller plus loin](https://github.com/stefantroch/Projet_integration_groupe_66/issues/67) | Back-office web, missions, quiz, plus d'espèces… | Si le temps le permet |
 
-L'ancien E6 « Fiches éducatives » est fusionné dans E5.
+E6 « Fiches éducatives » est fusionné dans E5.
 
 ## C. User stories par sprint
 
@@ -114,7 +113,7 @@ L'ancien E6 « Fiches éducatives » est fusionné dans E5.
 
 ## Description détaillée des US du parcours principal
 
-Le détail complet de chaque US se trouve dans son issue GitHub. Ci-dessous, les critères d'acceptation du parcours principal, sous forme de scénarios.
+Critères d'acceptation du parcours principal. Le reste est dans les issues.
 
 ### US05 — Création de compte *(E2 · 3 pts · S2 · ✅)*
 
@@ -191,4 +190,4 @@ Scénario : service IA indisponible
   Alors je vois un message "service indisponible" et un bouton "Réessayer"
 ```
 
-**[À COMPLÉTER au fil des sprints : scénarios des US suivantes avant chaque sprint planning]**
+_À compléter avant chaque planning : scénarios des US suivantes._

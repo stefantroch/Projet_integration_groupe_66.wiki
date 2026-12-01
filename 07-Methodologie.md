@@ -6,49 +6,50 @@
 
 | Besoin | Outil |
 | --- | --- |
-| Code et revue | GitHub (dépôt, pull requests) |
+| Code et revue | GitHub (pull requests) |
 | Backlog et sprints | GitHub Projects |
-| Communication quotidienne | **[À COMPLÉTER : Discord, Teams, WhatsApp…]** |
-| Réunions | **[À COMPLÉTER]** |
+| Communication | _À compléter_ |
+| Réunions | _À compléter_ |
 | Documentation | Wiki GitHub |
-| Suivi du temps | **[À COMPLÉTER : fichier Excel]** |
+| Suivi du temps | _À compléter (Excel)_ |
 
-**Règles décidées ensemble :**
-- Toute modification passe par une branche et une pull request relue par au moins une personne.
-- Personne ne fusionne sa propre pull request.
-- Aucun secret (mots de passe, clés API) dans le dépôt : uniquement dans les fichiers `.env`, non versionnés.
-- Une US n'est terminée que si elle respecte la [Definition of Done](03-Backlog#definition-of-done-commune-à-toutes-les-us).
+**Règles**
+- Tout passe par une branche et une PR relue par au moins une personne.
+- Personne ne fusionne sa propre PR.
+- Aucun secret dans le dépôt : uniquement dans des `.env` non versionnés.
+- Une US est finie quand elle respecte la [Definition of Done](03-Backlog#definition-of-done-commune-à-toutes-les-us).
 
-**Consignes de sécurité et matériel :** **[À COMPLÉTER : accès Proxmox, gestion des clés SSH, téléphones de test]**
+**Sécurité et matériel :** _À compléter (accès Proxmox, clés SSH, téléphones de test)._
 
 ## B. Organisation du code
 
 ```
 /
-├── frontend/my-app/  App React Native + Expo
-├── backend/         API NestJS + Prisma + Better Auth
-├── ai-recognition/  Service IA : dataset, entraînement, FastAPI
-├── compose.dev.yml  Lancement local (PostgreSQL, API, app, service IA)
-├── infra/       Docker Compose, configuration du reverse proxy, scripts
-└── .github/     Workflows CI/CD, modèles d'issues et de PR
+├── frontend/my-app/   App React Native + Expo
+├── backend/           API NestJS + Prisma + Better Auth
+├── ai-recognition/    Service IA : dataset, entraînement, FastAPI
+├── deploy/            Script de déploiement du serveur de dev
+├── compose.dev.yml    Lancement local (PostgreSQL, API, app, IA)
+└── .github/           Workflow CI
 ```
 
-| Langage | Linter / formateur | Conventions |
+| Langage | Linter | Conventions |
 | --- | --- | --- |
-| TypeScript (mobile, admin, API) | ESLint + Prettier | **[À COMPLÉTER : config partagée]** |
-| Python (service IA) | Ruff | PEP 8 |
+| TypeScript (API) | oxlint | _À compléter_ |
+| TypeScript (app) | Expo ESLint | _À compléter_ |
+| Python (IA) | Ruff | PEP 8 |
 
-## C. Utilisation de Git
+## C. Git
 
-- **Branches :** `main` protégée · une branche par US : `feature/US11-captures`, `fix/US13-timeout`.
-- **Commits :** format Conventional Commits, avec le code de l'US : `feat(US11): appel du service IA`.
-- **Pull requests :** titre `[US11] …`, lien vers l'issue (`Closes #NN`), 1 relecture obligatoire, CI verte avant fusion.
+- **Branches :** `main` et `dev` protégées, une branche par US (`feature/US11-captures`, `fix/US13-timeout`).
+- **Commits :** Conventional Commits avec le code US : `feat(US11): appel du service IA`.
+- **PR :** titre `[US11] …`, `Closes #NN`, 1 relecture, CI verte. Règles détaillées : [12. DevOps](12-DevOps-CICD).
 
 ## D. Rythme des échanges
 
 | Rendez-vous | Quand | Durée | Qui |
 | --- | --- | --- | --- |
-| Sprint planning (avec planning poker) | Premier jour du sprint | ~1 h | Toute l'équipe |
-| Daily scrum | **[À COMPLÉTER : jours et heure]** | 10–15 min | Toute l'équipe |
-| Sprint review | Dernier jour du sprint | ~30 min | Équipe + client |
-| Rétrospective | Après la review | ~30 min | Toute l'équipe |
+| Planning (planning poker) | 1er jour du sprint | ~1 h | Équipe |
+| Daily | _À compléter_ | 10–15 min | Équipe |
+| Review | Dernier jour du sprint | ~30 min | Équipe + client |
+| Rétrospective | Après la review | ~30 min | Équipe |

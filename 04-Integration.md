@@ -1,6 +1,6 @@
 # 4. Intégration
 
-Capturama intègre **quatre briques** développées par l'équipe (app mobile, API, service IA, base de données), qui doivent communiquer entre elles et tourner sur une infrastructure de deux machines que nous administrons nous-mêmes.
+4 briques développées par l'équipe, sur 2 machines que nous administrons.
 
 ```mermaid
 flowchart LR
@@ -16,17 +16,17 @@ flowchart LR
     end
 ```
 
-| Aspect d'intégration | Ce qu'il faut faire fonctionner ensemble | Compétences / cours mobilisés |
+| Aspect | Ce qui doit fonctionner ensemble | Cours mobilisés |
 | --- | --- | --- |
-| Mobile ↔ API | Envoi de photos, authentification par jeton, affichage des résultats | Développement mobile, développement web **[préciser le nom des cours]** |
-| API ↔ service IA | Deux langages (TypeScript et Python), deux machines, un contrat JSON commun | Développement backend, architecture logicielle |
-| Reconnaissance d'images | Dataset sous licence, transfer learning (ResNet18), évaluation top 1 / top 3, seuil de confiance | Intelligence artificielle, mathématiques **[préciser]** |
+| Mobile ↔ API | Envoi de photos, session, affichage des résultats | Développement mobile et web _(à préciser)_ |
+| API ↔ service IA | TypeScript et Python, 2 machines, contrat JSON | Backend, architecture logicielle |
+| Reconnaissance d'images | Dataset sous licence, transfer learning, top 1 / top 3, seuil | IA, mathématiques _(à préciser)_ |
 | Données | Modèle relationnel (Prisma), photos sur volume, règles des badges | Bases de données |
-| Infrastructure | 2 machines (Proxmox + Linux), Docker Compose, reverse proxy, HTTPS, pare-feu, DNS | Systèmes et réseaux, virtualisation |
-| CI/CD | Tests automatiques, build d'images, déploiement par SSH | DevOps **[préciser]** |
-| Sécurité | Authentification, rôles, chiffrement, analyse de vulnérabilités | Sécurité |
-| GDPR | Consentements, suppression des données, aucune donnée envoyée à un tiers | Droit |
-| Organisation | Scrum à 6, backlog, sprints, planning poker | Gestion de projet |
-| RSE | Sobriété numérique, éducation à la biodiversité | RSE |
+| Infrastructure | Proxmox + Linux, Docker Compose, reverse proxy, HTTPS, pare-feu, DNS | Systèmes et réseaux, virtualisation |
+| CI/CD | Tests automatiques, build, déploiement | DevOps _(à préciser)_ |
+| Sécurité | Authentification, rôles, chiffrement, scans | Sécurité |
+| GDPR | Suppression des données, rien envoyé à un tiers | Droit |
+| Organisation | Scrum à 6, backlog, planning poker | Gestion de projet |
+| RSE | Sobriété numérique, biodiversité | RSE |
 
-**[À COMPLÉTER : vérifier les intitulés exacts des cours de la formation]**
+_À compléter : intitulés exacts des cours._

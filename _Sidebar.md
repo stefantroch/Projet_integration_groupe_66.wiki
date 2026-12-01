@@ -22,7 +22,6 @@
 - [19. US personnelles](19-US-personnelles)
 - [20. Vidéo et screenshots](20-Video-screenshots)
 
-**Annexes**
+**Annexe**
 
 - [Infrastructure de développement](Infrastructure-de-développement)
-- [Mise en place de l'infrastructure](Mise-en-place-de-l'infrastructure)

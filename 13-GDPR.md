@@ -1,29 +1,26 @@
 # 13. GDPR
 
-## Données personnelles traitées
+## Données traitées
 
 | Donnée | Pourquoi | Base légale | Conservation |
 | --- | --- | --- | --- |
-| E-mail, pseudo | Créer et sécuriser le compte | Exécution du service | Jusqu'à la suppression du compte |
-| Mot de passe | Authentification | Exécution du service | Stocké haché, jamais en clair |
-| Photos des captures (5 max par animal) | Afficher la collection et les photos de l'utilisateur | Exécution du service | Jusqu'à la suppression de la photo ou du compte |
-| Localisation de l'observation | Afficher où l'animal a été vu | **Consentement** (optionnel) | Idem photos |
+| E-mail, pseudo | Compte | Exécution du service | Jusqu'à suppression du compte |
+| Mot de passe | Authentification | Exécution du service | Haché, jamais en clair |
+| Photos (5 max par animal) | Collection | Exécution du service | Jusqu'à suppression de la photo ou du compte |
 
-## Mesures mises en place
+## Mesures
 
-- **Minimisation :** seules les données nécessaires sont demandées ; pas de nom réel, pas de date de naissance.
-- **Métadonnées EXIF retirées** des photos avant l'envoi (position GPS cachée, modèle de téléphone…).
-- **Localisation optionnelle**, demandée explicitement.
-- **Droit à l'effacement :** suppression du compte depuis l'app = suppression de toutes les photos et observations (US08).
-- **Sous-traitant hors UE :** l'analyse externe (Google) est désactivée par défaut, expliquée à l'utilisateur et soumise à son accord.
-- **Sécurité :** voir [10. Sécurité](10-Securite).
-- **Personnes sur les photos :** **[À COMPLÉTER : que faire si un humain apparaît sur une photo ?]**
+- **Minimisation :** ni nom réel, ni date de naissance, ni localisation.
+- **EXIF retiré** avant l'envoi (GPS, modèle du téléphone).
+- **Aucun tiers :** photos analysées uniquement sur nos machines.
+- **Effacement :** suppression du compte depuis l'app = suppression des photos et données (US08).
+- **Sécurité :** [10. Sécurité](10-Securite).
+- **Humain sur une photo :** _à compléter._
 
-## À compléter avec le cours de droit
+## À compléter (cours de droit)
 
-- **[À COMPLÉTER]** Politique de confidentialité affichée dans l'app
-- **[À COMPLÉTER]** Registre des traitements
-- **[À COMPLÉTER]** Analyse du transfert de données vers Google (hors UE)
-- **[À COMPLÉTER]** Âge minimum d'utilisation et consentement parental
+- Politique de confidentialité dans l'app
+- Registre des traitements
+- Âge minimum et consentement parental
 
 Référence : [Règlement (UE) 2016/679](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
