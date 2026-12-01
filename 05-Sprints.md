@@ -141,10 +141,45 @@ Brainstorming. Trois idées étudiées :
 _À compléter_
 
 ### C. Review — *Gaspard MUNGUIA COCA*
-_À compléter_
+- **Date :** 24/11/2026
+- **Démo / livré :**
+  - Import d'une photo depuis la galerie (US10)
+  - Page collection : animaux débloqués en couleur, autres en silhouette (US22), fiche d'un animal (US26)
+  - Page des habitats ([#146](https://github.com/stefantroch/Projet_integration_groupe_66/pull/146))
+  - Badges : attribution automatique, écran Succès, configuration sans redéployer (US34, US43, US36)
+  - Parcours complet photo → API → FastAPI → base : l'animal reconnu se débloque, photo et capture enregistrées dans une transaction ([#149](https://github.com/stefantroch/Projet_integration_groupe_66/pull/149), [#152](https://github.com/stefantroch/Projet_integration_groupe_66/pull/152)), bouton « Reconnaître » sur l'écran de capture ([#150](https://github.com/stefantroch/Projet_integration_groupe_66/pull/150))
+  - Seuil de confiance configurable, 60 % par défaut (`RECOGNITION_MIN_SCORE`)
+  - HTTPS via reverse proxy (US04), architecture des 2 machines (US45)
+  - Déploiement automatique du serveur de dev après une CI verte, avec sauvegarde SQL et migrations ([#145](https://github.com/stefantroch/Projet_integration_groupe_66/pull/145))
+- **Avis du client :** _à compléter_
+
+| US | Titre | Pts | Résultat |
+| --- | --- | --- | --- |
+| US28 | Seed du référentiel | 3 | ✅ |
+| US14 | Liste des espèces partagée | 2 | ✅ |
+| US10 | Importer depuis la galerie | 2 | ✅ |
+| US22 | Afficher ma collection | 3 | ✅ |
+| US45 | Architecture des 2 machines | 3 | ✅ |
+| US04 | HTTPS via reverse proxy | 5 | ✅ |
+| US11 | Envoyer la photo et identifier l'animal | 5 | ⏳ Code fusionné le 24/11 (#152, [#153](https://github.com/stefantroch/Projet_integration_groupe_66/pull/153) pour l'iPhone), critères à vérifier → S5 |
+| US20 | Évaluer le modèle, fixer le seuil | 5 | ↪ S5 : seuil en place, évaluation à faire |
+| US15 | Constituer le dataset | 3 | ↪ S5 |
+| US49 | Borne : réagir à une capture | 5 | ↪ S5 |
+
+**En avance** (hors vélocité) : US26 (3), US34 (5), US36 (5), US43 (3) → 16 pts. Déblocage automatique (US12) codé dans #152, en revue.
+
+**Décisions**
+- US11, US15, US20 et US49 passent au S5 : charge S5 = 30 pts restants + 18 reportés = **48 pts**.
+- US11 et US12 en revue : vérifier les critères d'acceptation et tester sur iPhone avant de fermer.
+- S6 allégé à 13 pts (US36 et US43 déjà faites).
+
+**Points d'attention**
+- 7 PR fusionnées le dernier jour (24/11), comme au S3.
+- `dev` toujours pas fusionné dans `main` (PR [#154](https://github.com/stefantroch/Projet_integration_groupe_66/pull/154) fermée sans fusion).
 
 ### D. Rétrospective — *Lucas DESBEEK*
-- **Vélocité :** 36 / _à compléter_
+- **Vélocité :** 36 / **18** (US28, US14, US10, US22, US45, US04), + 16 pts livrés en avance
+- _À compléter_
 
 ---
 

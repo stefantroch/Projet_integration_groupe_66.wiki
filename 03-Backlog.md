@@ -46,25 +46,25 @@ E6 « Fiches éducatives » est fusionné dans E5.
 | — | US05 | Création de compte | E2 | front, back | Haute | 3 | S2 | ✅ |
 | — | US09 | Prendre une photo | E3 | front | Haute | 3 | S3 | ✅ |
 | — | US37 | CI sur les pull requests | E9 | infra | Indirecte | 5 | S3 | ✅ |
-| 10 | US06 | Connexion et déconnexion | E2 | front, back | Haute | 5 | S3 | À valider |
-| 12 | US10 | Importer une photo de la galerie | E3 | front | Haute | 2 | S4 | Reportée |
-| 14 | US15 | Constituer le dataset | E4 | ia | Indirecte | 3 | S4 | Reportée (girafe 113/200) |
+| — | US06 | Connexion et déconnexion | E2 | front, back | Haute | 5 | S3 | ✅ |
+| — | US10 | Importer une photo de la galerie | E3 | front | Haute | 2 | S4 | ✅ |
+| 14 | US15 | Constituer le dataset | E4 | ia | Indirecte | 3 | S5 | Reportée du S4 |
 | — | US16 | Entraîner le modèle de reconnaissance | E4 | ia | Indirecte | 5 | S3 | ✅ |
-| 20 | US28 | Remplir le référentiel (seed) | E5 | back | Indirecte | 3 | S4 | |
-| 22 | US14 | Définir la liste des espèces partagée | E4 | ia, back | Indirecte | 2 | S4 | En cours |
+| — | US28 | Remplir le référentiel (seed) | E5 | back | Indirecte | 3 | S4 | ✅ |
+| — | US14 | Définir la liste des espèces partagée | E4 | ia, back | Indirecte | 2 | S4 | ✅ |
 | — | US19 | Service de reconnaissance (FastAPI) | E4 | ia, infra | Indirecte | 3 | S3 | ✅ |
-| 26 | US11 | Envoyer la photo et identifier l'animal | E3 | front, back | Haute | 5 | S4 | |
-| 28 | US20 | Évaluer le modèle et fixer le seuil de confiance | E4 | ia, back | Indirecte | 5 | S4 | |
-| 30 | US22 | Afficher ma collection | E5 | front, back | Haute | 3 | S4 | |
-| 32 | US45 | Concevoir l'architecture des 2 machines | E9 | infra | Indirecte | 3 | S4 | |
+| 26 | US11 | Envoyer la photo et identifier l'animal | E3 | front, back | Haute | 5 | S5 | En revue (reportée du S4) |
+| 28 | US20 | Évaluer le modèle et fixer le seuil de confiance | E4 | ia, back | Indirecte | 5 | S5 | Reportée du S4 (seuil 60 % en place) |
+| — | US22 | Afficher ma collection | E5 | front, back | Haute | 3 | S4 | ✅ |
+| — | US45 | Concevoir l'architecture des 2 machines | E9 | infra | Indirecte | 3 | S4 | ✅ |
 | — | US46 | Sécuriser les machines | E9 | infra | Indirecte | 3 | S3 | ✅ |
-| 36 | US04 | HTTPS via reverse proxy | E9 | infra, front | Indirecte | 5 | S4 | |
-| 38 | US49 | Borne : réagir à une capture | E10 | électronique | Moyenne | 5 | S4 | |
-| 40 | US12 | Débloquer un nouvel animal | E3 | front, back | Haute | 5 | S5 | |
+| — | US04 | HTTPS via reverse proxy | E9 | infra, front | Indirecte | 5 | S4 | ✅ |
+| 38 | US49 | Borne : réagir à une capture | E10 | électronique | Moyenne | 5 | S5 | Reportée du S4 |
+| 40 | US12 | Débloquer un nouvel animal | E3 | front, back | Haute | 5 | S5 | En revue |
 | 42 | US42 | Animal déjà découvert : ajouter ma photo | E3 | front, back | Haute | 3 | S5 | |
 | 44 | US13 | Gérer l'échec d'identification | E3 | front, back | Moyenne | 3 | S5 | |
-| 46 | US34 | Attribuer les badges automatiquement | E8 | back | Moyenne | 5 | S5 | En cours |
-| 48 | US26 | Consulter la fiche d'un animal | E5 | front, back | Haute | 3 | S5 | |
+| — | US34 | Attribuer les badges automatiquement | E8 | back | Moyenne | 5 | S4 | ✅ (en avance) |
+| — | US26 | Consulter la fiche d'un animal | E5 | front, back | Haute | 3 | S4 | ✅ (en avance) |
 | 50 | US23 | Voir mes photos d'un animal | E5 | front, back | Moyenne | 3 | S5 | |
 | 52 | US47 | Héberger le service IA sur la machine Linux | E9 | infra, ia | Indirecte | 3 | S5 | |
 | 54 | US38 | Déploiement continu | E9 | infra | Indirecte | 5 | S5 | |
@@ -73,12 +73,12 @@ E6 « Fiches éducatives » est fusionné dans E5.
 | 59 | US51 | Borne : compteurs du jour et anecdote | E10 | électronique, back | Basse | 3 | S5 | |
 | 60 | US24 | Supprimer une de mes photos | E5 | front, back | Moyenne | 2 | S6 | |
 | 62 | US08 | Profil et suppression du compte (RGPD) | E2 | front, back | Moyenne | 3 | S6 | |
-| 64 | US43 | Voir mes succès | E8 | front | Moyenne | 3 | S6 | |
+| — | US43 | Voir mes succès | E8 | front | Moyenne | 3 | S4 | ✅ (en avance) |
 | 66 | US33 | Voir ma progression par famille | E8 | front, back | Basse | 3 | S6 | En cours |
-| 68 | US36 | Configurer les badges sans redéployer | E8 | back | Basse | 5 | S6 | En cours |
+| — | US36 | Configurer les badges sans redéployer | E8 | back | Basse | 5 | S4 | ✅ (en avance) |
 | 70 | US40 | Sauvegardes et restauration | E9 | infra | Indirecte | 5 | S6 | |
 
-**Charge restante (après la review S3) : S4 36 pts · S5 38 pts · S6 21 pts (sprint d'une semaine, gel le 11/12). Vélocité réalisée au S3 : 13 pts.**
+**Charge restante (après la review S4) : S5 48 pts (30 prévus + 18 reportés du S4) · S6 13 pts (sprint d'une semaine, gel le 11/12). Vélocité : S3 13 pts · S4 18 pts (+ 16 pts livrés en avance).**
 
 ### Bonus (prio C, seulement si le MVP est terminé)
 
@@ -134,7 +134,7 @@ Scénario : e-mail déjà utilisé
   Et aucun compte n'est créé
 ```
 
-### US11 — Envoyer la photo et identifier l'animal *(E3 · 5 pts · S4)*
+### US11 — Envoyer la photo et identifier l'animal *(E3 · 5 pts · S5, reportée du S4)*
 
 > En tant qu'explorateur, je veux appuyer sur « Analyser » et savoir quel animal j'ai photographié afin de le débloquer.
 
