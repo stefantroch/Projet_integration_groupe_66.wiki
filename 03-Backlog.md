@@ -48,27 +48,27 @@ E6 « Fiches éducatives » est fusionné dans E5.
 | — | US37 | CI sur les pull requests | E9 | infra | Indirecte | 5 | S3 | ✅ |
 | — | US06 | Connexion et déconnexion | E2 | front, back | Haute | 5 | S3 | ✅ |
 | — | US10 | Importer une photo de la galerie | E3 | front | Haute | 2 | S4 | ✅ |
-| 14 | US15 | Constituer le dataset | E4 | ia | Indirecte | 3 | S5 | Reportée du S4 |
+| — | US15 | Constituer le dataset | E4 | ia | Indirecte | 3 | S5 | ✅ |
 | — | US16 | Entraîner le modèle de reconnaissance | E4 | ia | Indirecte | 5 | S3 | ✅ |
 | — | US28 | Remplir le référentiel (seed) | E5 | back | Indirecte | 3 | S4 | ✅ |
 | — | US14 | Définir la liste des espèces partagée | E4 | ia, back | Indirecte | 2 | S4 | ✅ |
 | — | US19 | Service de reconnaissance (FastAPI) | E4 | ia, infra | Indirecte | 3 | S3 | ✅ |
-| 26 | US11 | Envoyer la photo et identifier l'animal | E3 | front, back | Haute | 5 | S5 | En revue (reportée du S4) |
-| 28 | US20 | Évaluer le modèle et fixer le seuil de confiance | E4 | ia, back | Indirecte | 5 | S5 | Reportée du S4 (seuil 60 % en place) |
+| — | US11 | Envoyer la photo et identifier l'animal | E3 | front, back | Haute | 5 | S5 | ✅ |
+| 28 | US20 | Évaluer le modèle et fixer le seuil de confiance | E4 | ia, back | Indirecte | 5 | S6 | Reportée du S5 (seuil 60 % en place) |
 | — | US22 | Afficher ma collection | E5 | front, back | Haute | 3 | S4 | ✅ |
 | — | US45 | Concevoir l'architecture des 2 machines | E9 | infra | Indirecte | 3 | S4 | ✅ |
 | — | US46 | Sécuriser les machines | E9 | infra | Indirecte | 3 | S3 | ✅ |
 | — | US04 | HTTPS via reverse proxy | E9 | infra, front | Indirecte | 5 | S4 | ✅ |
 | 38 | US49 | Borne : réagir à une capture | E10 | électronique | Moyenne | 5 | S5 | Reportée du S4 |
-| 40 | US12 | Débloquer un nouvel animal | E3 | front, back | Haute | 5 | S5 | En revue |
-| 42 | US42 | Animal déjà découvert : ajouter ma photo | E3 | front, back | Haute | 3 | S5 | |
-| 44 | US13 | Gérer l'échec d'identification | E3 | front, back | Moyenne | 3 | S5 | |
+| — | US12 | Débloquer un nouvel animal | E3 | front, back | Haute | 5 | S5 | ✅ |
+| 42 | US42 | Animal déjà découvert : ajouter ma photo | E3 | front, back | Haute | 3 | S6 | Reportée du S5 |
+| — | US13 | Gérer l'échec d'identification | E3 | front, back | Moyenne | 3 | S5 | ✅ |
 | — | US34 | Attribuer les badges automatiquement | E8 | back | Moyenne | 5 | S4 | ✅ (en avance) |
 | — | US26 | Consulter la fiche d'un animal | E5 | front, back | Haute | 3 | S4 | ✅ (en avance) |
-| 50 | US23 | Voir mes photos d'un animal | E5 | front, back | Moyenne | 3 | S5 | |
-| 52 | US47 | Héberger le service IA sur la machine Linux | E9 | infra, ia | Indirecte | 3 | S5 | |
-| 54 | US38 | Déploiement continu | E9 | infra | Indirecte | 5 | S5 | |
-| 56 | US39 | Supervision et alertes | E9 | infra, back | Indirecte | 3 | S5 | |
+| 50 | US23 | Voir mes photos d'un animal | E5 | front, back | Moyenne | 3 | S6 | Reportée du S5 |
+| — | US47 | Héberger le service IA sur une VM dédiée | E9 | infra, ia | Indirecte | 3 | S5 | ✅ |
+| — | US38 | Déploiement continu | E9 | infra | Indirecte | 5 | S5 | ✅ |
+| — | US39 | Supervision et alertes | E9 | infra, back | Indirecte | 3 | S5 | ✅ |
 | 58 | US50 | Prévenir la borne d'un déblocage | E10 | back | Moyenne | 2 | S5 | |
 | 59 | US51 | Borne : compteurs du jour et anecdote | E10 | électronique, back | Basse | 3 | S5 | |
 | 60 | US24 | Supprimer une de mes photos | E5 | front, back | Moyenne | 2 | S6 | |
@@ -76,7 +76,7 @@ E6 « Fiches éducatives » est fusionné dans E5.
 | — | US43 | Voir mes succès | E8 | front | Moyenne | 3 | S4 | ✅ (en avance) |
 | 66 | US33 | Voir ma progression par famille | E8 | front, back | Basse | 3 | S6 | En cours |
 | — | US36 | Configurer les badges sans redéployer | E8 | back | Basse | 5 | S4 | ✅ (en avance) |
-| 70 | US40 | Sauvegardes et restauration | E9 | infra | Indirecte | 5 | S6 | |
+| 70 | US40 | Sauvegardes et restauration | E9 | infra | Indirecte | 5 | S6 | En cours |
 
 **Charge restante (après la review S4) : S5 48 pts (30 prévus + 18 reportés du S4) · S6 13 pts (sprint d'une semaine, gel le 11/12). Vélocité : S3 13 pts · S4 18 pts (+ 16 pts livrés en avance).**
 
@@ -134,7 +134,7 @@ Scénario : e-mail déjà utilisé
   Et aucun compte n'est créé
 ```
 
-### US11 — Envoyer la photo et identifier l'animal *(E3 · 5 pts · S5, reportée du S4)*
+### US11 — Envoyer la photo et identifier l'animal *(E3 · 5 pts · S5 · ✅)*
 
 > En tant qu'explorateur, je veux appuyer sur « Analyser » et savoir quel animal j'ai photographié afin de le débloquer.
 
@@ -151,7 +151,7 @@ Scénario : le modèle n'est pas assez sûr
   Et aucune photo n'est enregistrée
 ```
 
-### US12 — Débloquer un nouvel animal *(E3 · 5 pts · S5)*
+### US12 — Débloquer un nouvel animal *(E3 · 5 pts · S5 · ✅)*
 
 > En tant qu'explorateur, je veux qu'un animal reconnu pour la première fois s'ajoute automatiquement à ma collection afin de voir ma collection grandir.
 
@@ -164,7 +164,7 @@ Scénario : première rencontre avec le lion
   Et si je gagne un badge, il s'affiche
 ```
 
-### US42 — Animal déjà découvert *(E3 · 3 pts · S5)*
+### US42 — Animal déjà découvert *(E3 · 3 pts · S6, reportée du S5)*
 
 > En tant qu'explorateur, je veux garder jusqu'à 5 photos d'un même animal afin de conserver mes plus belles prises.
 
@@ -181,7 +181,7 @@ Scénario : limite atteinte
   Et un message me propose de gérer mes photos pour en supprimer une
 ```
 
-### US13 — Gérer l'échec d'identification *(E3 · 3 pts · S5)*
+### US13 — Gérer l'échec d'identification *(E3 · 3 pts · S5 · ✅)*
 
 ```gherkin
 Scénario : service IA indisponible

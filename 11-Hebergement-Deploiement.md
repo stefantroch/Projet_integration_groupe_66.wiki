@@ -2,58 +2,91 @@
 
 ## Hébergement
 
-Backend sur 2 machines (schéma : [8. Architecture](08-Architecture)).
-
-| Machine | OS | Rôle | Ressources | Adresse |
-| --- | --- | --- | --- | --- |
-| 1 — Proxmox, VM app | _À compléter_ | Docker Compose : reverse proxy, API, PostgreSQL | _À compléter_ | _À compléter_ |
-| 2 — Linux | _À compléter_ | Service IA, Uptime Kuma, sauvegardes, runner GitHub | | |
+| | |
+| --- | --- |
+| Machines | Proxmox, une VM par service : schéma, adresses et flux dans [8. Architecture](08-Architecture#a-fonctionnement-et-réseau) |
+| Domaine | `capturama.gregly.ovh` (zone OVH) |
+| Certificat | Let's Encrypt via Traefik, challenge DNS OVH, renouvellement automatique |
+| Accès admin | Tailscale → VM Management → SSH par clé vers les VM. Console Proxmox en secours |
+| App mobile | Pas de store : Expo. Version web servie par la VM Front |
 
 **Mise en place d'une VM :**
-1. Créer la VM depuis le template Proxmox _(nom à compléter)_.
-2. Utilisateur non-root, SSH par mot de passe désactivé.
-3. `ufw allow 22/tcp && ufw allow 80/tcp && ufw allow 443/tcp && ufw enable`
-4. Installer Docker et Docker Compose.
-5. Cloner, créer le `.env`, `docker compose up -d`.
-
-**Domaine et certificat :** _à compléter._
-
-**App mobile :** pas hébergée, distribuée via Expo (Expo Go ou build de dev), pas de store.
+1. Ubuntu Server (Alpine pour la DB), IP fixe dans son VLAN, DNS = son pare-feu.
+2. Clé de la Management, puis `sshd_config.d/00-durcissement.conf` : port 1234, clé uniquement, root interdit, `AllowUsers` limité à la Management.
+3. IP ajoutée à l'alias `SSHCIBLES` sur FW2.
+4. Docker (`docker.io`, `docker-compose-v2`), utilisateur `deploy`, dossier `/opt/capturama/`.
+5. Script `/usr/local/bin/deploy-capturama` + clé de déploiement limitée à ce script (`command=…,restrict`).
 
 ## Défense en couches
 
-Chaque couche filtre seule : si l'une cède, les suivantes limitent l'impact.
-
 | Couche | Rôle |
 | --- | --- |
-| Internet | Trafic non fiable (utilisateurs, robots, attaquants), jamais directement vers les applis |
-| Pare-feu Proxmox (`pve-firewall`) | Filtre ports et IP au niveau de l'hyperviseur, non modifiable depuis la VM même compromise |
-| UFW (dans la VM) | N'ouvre que les ports nécessaires |
-| Reverse proxy | Seule entrée vers les applis, termine le HTTPS, route vers le bon service |
-| WAF local (dans le reverse proxy) | Lit les requêtes en clair après HTTPS, bloque injections SQL, XSS, scans |
-| Réseaux Docker | Seul le proxy est exposé ; les API ne sont joignables que via le proxy ; la base que via les API |
-
-**Choix :** pas de cluster multi-nœuds ni de WAF externe : inutile vu le trafic, ajoutables plus tard sans changer l'architecture.
+| FW1 (pfSense) | Seuls 80 et 443 entrent, redirigés vers Traefik |
+| FW2 (pfSense) | Sépare DMZ, API, DB et MGMT, n'autorise que les flux de la [matrice](08-Architecture#a-fonctionnement-et-réseau) |
+| Pare-feu Proxmox | Filtre dans un même VLAN (backend ↔ IA) |
+| SSH | Clé uniquement, port 1234, depuis la Management seulement |
+| Traefik | Seule entrée web, HTTPS, en-têtes de sécurité, limite de débit sur `/api` et l'auth |
+| PostgreSQL | `pg_hba` : seul le backend, mot de passe SCRAM |
 
 **Limites assumées :**
-- Isolation proxy / API / base par réseaux Docker dans une même VM : plus faible que des VM séparées.
-- Pas de haute disponibilité : compensé par sauvegardes et snapshots.
-- Un WAF ne remplace ni un code sûr ni les mises à jour.
+- Pas de haute disponibilité : une VM en panne = service coupé (alerte Uptime Kuma).
+- Pas de WAF.
+- Sauvegardes encore stockées sur la VM DB (US40).
 
-## Déploiement
+## Déploiement (US38)
 
 ```mermaid
 flowchart LR
-    A[Merge sur main] --> B[GitHub Actions :<br/>lint + tests]
-    B --> C[Build des images Docker]
-    C --> D[Publication sur GHCR<br/>tag = SHA du commit]
-    D --> E[SSH sur la VM application]
-    E --> F[docker compose pull<br/>docker compose up -d]
-    F --> G[Vérification /health]
+    A[Merge sur main] --> B[Tests CI]
+    B --> C[Build : 3 images<br/>GHCR, tag = SHA]
+    C --> D[VM Management<br/>vérifie toutes les 5 min]
+    D -->|SSH, clé limitée| E[Backend :<br/>pg_dump, migrations, seed]
+    E --> F[Front]
+    F --> G[IA]
 ```
 
-**Retour arrière :** remettre le tag du commit précédent dans `.env`, puis `docker compose up -d`.
+Sur chaque VM : pull, démarrage, contrôle de santé, sinon retour automatique à la version précédente.
 
-**Serveur de dev (en place) :** `deploy/deploy-dev.sh` déploie le dernier commit de `dev` validé par la CI : `pg_dump`, migrations, recréation des conteneurs, contrôle de santé.
+| VM | Contrôle de santé |
+| --- | --- |
+| Backend | `GET /` → 200 |
+| Front | `GET /` → 200 |
+| IA | `GET /health` → 200 (modèle chargé) |
 
-_À compléter : captures d'un déploiement réussi, durée moyenne._
+**Pourquoi la Management tire au lieu que GitHub pousse :** dépôt public, donc pas de runner chez nous. Aucune clé SSH ni secret de l'infra chez GitHub, aucun port ouvert depuis Internet.
+
+| Action | Commande (sur la Management) |
+| --- | --- |
+| Voir les déploiements | `journalctl -u deploy-prod -n 30` |
+| Revenir à une version | `sudo -u management /usr/local/bin/deploy-prod.sh <sha>` |
+| Geler les déploiements | `sudo systemctl stop deploy-prod.timer` |
+
+Premier déploiement complet : 08/12/2026 (commit `6feed71`).
+
+**Modèle IA :** `best_model.pth` n'est ni dans Git ni dans l'image. Copié à la main dans `/opt/capturama/models/` sur la VM IA.
+
+**Serveur de dev :** `deploy/deploy-dev.sh` déploie le dernier commit de `dev` validé par la CI ([Infrastructure de développement](Infrastructure-de-développement)).
+
+## Supervision (US39)
+
+Uptime Kuma sur la VM Management (port 3001 en local, accès par tunnel SSH). Alerte Discord après 3 échecs (environ 3 min).
+
+| Sonde | Cible |
+| --- | --- |
+| Site public | `https://capturama.gregly.ovh/` + expiration du certificat |
+| API publique | `https://capturama.gregly.ovh/api/auth/get-session` |
+| Backend | `http://10.0.20.2:3000/` |
+| IA | `http://10.0.20.3:8000/health` (`model_loaded = true`) |
+| PostgreSQL | TCP `10.0.30.2:5432` |
+| Front | `http://10.0.10.3/` |
+
+## Sauvegardes (US40, en cours)
+
+| Quoi | Quand | Où | Rétention |
+| --- | --- | --- | --- |
+| `pg_dump` de la base | Chaque nuit (2 h) | VM DB, `/var/backups/pg/` | 14 jours |
+| `pg_dump` de la base | Avant chaque déploiement du backend | VM Backend, `/opt/capturama/backups/` | 14 jours |
+
+Restauration : `sudo -u postgres pg_restore -c -d capturama <fichier>.dump` (VM DB).
+
+_À faire : copie hors VM, volume photos, vzdump, test de restauration._
