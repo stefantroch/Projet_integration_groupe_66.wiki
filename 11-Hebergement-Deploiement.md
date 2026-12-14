@@ -89,4 +89,4 @@ Uptime Kuma sur la VM Management (port 3001 en local, accès par tunnel SSH). Al
 
 Restauration : `sudo -u postgres pg_restore -c -d capturama <fichier>.dump` (VM DB).
 
-_À faire : copie hors VM, volume photos, vzdump, test de restauration._
+**Pas encore fait :** copie des sauvegardes hors de la VM, sauvegarde du volume photos, snapshots `vzdump`, test de restauration complet.

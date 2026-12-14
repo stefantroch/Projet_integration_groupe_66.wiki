@@ -23,7 +23,7 @@ Détail réseau (pare-feu, VLAN, ports) : [8. Architecture](08-Architecture).
 | App | React Native, Expo Router, TypeScript | Écrans, caméra, galerie, quiz, accessibilité | `frontend/my-app/` |
 | API | NestJS, Better Auth, Prisma | Comptes, captures, collection, badges, admin | `backend/` |
 | Service IA | FastAPI, PyTorch (ResNet18) | Renvoie le top 3 des espèces pour une image | `ai-recognition/` |
-| Base | PostgreSQL 18 | Utilisateurs, animaux, déblocages, captures, trophées | `backend/prisma/` |
+| Base | PostgreSQL 18 | Utilisateurs, animaux, déblocages, captures, trophées, images | `backend/src/prisma/`, `backend/migrations/` |
 | Infra | Proxmox, pfSense, Traefik, Docker | Héberge, isole et expose les services en HTTPS | `deploy/` |
 
 ## B. Un parcours de bout en bout : la capture
@@ -57,7 +57,7 @@ Dev et prod ont **chacune leur base** : un compte créé sur l'une n'existe pas 
 | Une PR casse une autre brique | CI à 3 jobs (back, front, IA) obligatoire avant fusion ([12. DevOps](12-DevOps-CICD)) |
 | L'IA plante ou est lente | Erreurs `503` / `504` côté API, rien n'est enregistré, l'app propose de réessayer |
 | Double déblocage (2 requêtes en même temps) | `ON CONFLICT` sur `AnimalDebloque` et `TropheeUtilisateur` |
-| Migration ratée en déploiement | `pg_dump` automatique juste avant, gardé 7 jours |
+| Migration ratée en déploiement | `pg_dump` automatique juste avant (gardé 14 jours en prod, 7 en dev) |
 | Service tombé sans qu'on le sache | Uptime Kuma sur la VM Management, route de santé `/` sans session |
 | Faille web | Scan OWASP ZAP en CI ([10. Sécurité](10-Securite)) |
 | Base déjà déployée qu'on ne veut pas migrer | Admin par liste d'e-mails (`ADMIN_EMAILS`) et habitats définis dans le code : aucune migration nécessaire |

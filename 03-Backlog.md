@@ -36,7 +36,7 @@
 | [E4 — Reconnaissance par IA](https://github.com/stefantroch/Projet_integration_groupe_66/issues/64) | Notre modèle reconnaît nos espèces et dit quand il n'est pas sûr | ✅ (évaluation formelle US20 ouverte) |
 | [E5 — Collection et fiches](https://github.com/stefantroch/Projet_integration_groupe_66/issues/65) | Collection, fiches, habitats | ✅ sauf galerie de mes photos (US23, US24) |
 | [E8 — Badges et progression](https://github.com/stefantroch/Projet_integration_groupe_66/issues/68) | Récompenser la progression | ✅ + quiz |
-| [E9 — Infrastructure et exploitation](https://github.com/stefantroch/Projet_integration_groupe_66/issues/69) | VM par service, HTTPS, CI/CD, supervision, sauvegardes | ✅ (restauration à documenter) |
+| [E9 — Infrastructure et exploitation](https://github.com/stefantroch/Projet_integration_groupe_66/issues/69) | VM par service, HTTPS, CI/CD, supervision, sauvegardes | ✅ sauf test de restauration (US40) |
 | [E10 — Borne d'enclos](https://github.com/stefantroch/Projet_integration_groupe_66/issues/140) | Borne ESP32 qui réagit quand son animal est capturé | Non livrée |
 | [E7 — Bonus](https://github.com/stefantroch/Projet_integration_groupe_66/issues/67) | Admin, quiz, missions, plus d'espèces… | Partiel (quiz, admin) |
 
@@ -73,7 +73,7 @@ E6 « Fiches éducatives » est fusionné dans E5.
 | US38 | Déploiement continu | E9 | infra | 5 | S5 | PR [#168](https://github.com/stefantroch/Projet_integration_groupe_66/pull/168) |
 | US39 | Supervision et alertes | E9 | infra, back | 3 | S5 | PR [#162](https://github.com/stefantroch/Projet_integration_groupe_66/pull/162) |
 | US47 | Service IA sur une VM dédiée | E9 | infra, ia | 3 | S5 | [#129](https://github.com/stefantroch/Projet_integration_groupe_66/issues/129) |
-| US42 | Animal déjà découvert : ajouter ma photo (5 max) | E3 | front, back | 3 | S6 | Code dans `photos.service.ts` (limite `PHOTOS_MAX_PAR_ANIMAL`) — *issue à fermer* |
+| US42 | Animal déjà découvert : ajouter ma photo (5 max) | E3 | front, back | 3 | S6 | [#125](https://github.com/stefantroch/Projet_integration_groupe_66/issues/125) (`PHOTOS_MAX_PAR_ANIMAL` dans `photos.service.ts`) |
 | US35 | Quiz (facile, difficile, accessible) | E8 | front | 5 | S6 | PR [#178](https://github.com/stefantroch/Projet_integration_groupe_66/pull/178), [#182](https://github.com/stefantroch/Projet_integration_groupe_66/pull/182), [#187](https://github.com/stefantroch/Projet_integration_groupe_66/pull/187) |
 | US29 + US32 | Espace admin : liste et suppression des profils | E7 | front, back | 8 | S6 | PR [#179](https://github.com/stefantroch/Projet_integration_groupe_66/pull/179) |
 
@@ -88,7 +88,7 @@ E6 « Fiches éducatives » est fusionné dans E5.
 | US24 | Supprimer une de mes photos | 2 | Non fait | Dépend de US23 |
 | US33 | Progression par famille | 3 | Non fait | Progression globale seulement |
 | US20 | Évaluer le modèle, fixer le seuil | 5 | Partiel | Seuil de 60 % en place et configurable, rapport d'évaluation à écrire |
-| US40 | Sauvegardes et restauration | 5 | Partiel | `pg_dump` avant chaque déploiement, gardé 7 jours ; restauration non testée |
+| US40 | Sauvegardes et restauration | 5 | Partiel | `pg_dump` chaque nuit et avant chaque déploiement (14 jours en prod, 7 en dev) ; restauration non testée |
 | US49–51 | Borne d'enclos (E10) | 10 | Non fait | Priorité donnée au MVP et aux VM |
 | US07, US25, US30, US44, US48 | Bonus | — | Non fait | Si le temps le permettait |
 
@@ -158,7 +158,7 @@ Scénario : première rencontre avec le lion
   Et si c'est mon premier animal, je reçois le trophée "Explorateur débutant"
 ```
 
-### US42 — Animal déjà découvert *(E3 · 3 pts · ✅ code)*
+### US42 — Animal déjà découvert *(E3 · 3 pts · ✅)*
 
 ```gherkin
 Scénario : nouvelle photo d'un animal connu

@@ -95,7 +95,7 @@ sequenceDiagram
 
 ## C. Base de données
 
-Schéma : [2. Projet — D. DB](02-Projet#d-db). Photos sur un volume Docker, la base ne garde que leur chemin. US08 : supprimer un compte doit effacer déblocages, captures, badges et fichiers (en base aujourd'hui, la cascade ne couvre que sessions, comptes et captures).
+Schéma : [2. Projet — D. DB](02-Projet#d-db). Photos des utilisateurs sur un volume Docker (`PHOTO_UPLOAD_DIR`), la base ne garde que le nom du fichier. Illustrations de l'app dans la table `Image` ou sur Cloudinary. La suppression d'un profil par l'admin efface tout dans une transaction : captures (et leurs fichiers), trophées, déblocages, sessions et compte. La suppression par l'utilisateur lui-même (US08) n'est pas encore disponible.
 
 ## D. API
 
@@ -107,14 +107,13 @@ Swagger sur `/api/docs` (hors production). Routes `/api/auth/*` fournies par Bet
 | POST | `/api/auth/sign-in/email` · `/api/auth/sign-out` | Connexion, déconnexion | US06 | ✅ |
 | POST | `/api/auth/update-user` · `/change-password` · `/delete-user` | Profil, suppression | US08 | partiel |
 | GET | `/api/animaux` | Collection (+ `debloque`) | US22 | ✅ |
-| GET | `/api/animaux/:id` | Fiche (verrouillée si non débloqué) | US26 | partiel |
+| GET | `/api/animaux/:id` | Fiche (verrouillée si non débloqué) | US26 | ✅ |
 | POST | `/api/photos` | Photo → identification → déblocage | US11, US12, US13 | ✅ |
-| GET | `/api/animaux/:id/captures` | Mes photos d'un animal | US23 | |
-| GET | `/api/captures/:id/image` | Image (propriétaire uniquement) | US23 | |
-| DELETE | `/api/captures/:id` | Supprimer une photo | US24 | |
-| GET | `/api/badges` | Badges + `obtenu` | US43 | ✅ |
-| GET | `/api/profil` | Stats par famille | US33 | |
-| POST · PATCH | `/api/admin/badges` | Configurer les badges (admin) | US36 | |
+| GET | `/api/images/:cle` | Illustration de l'app (public, cache 1 jour) | — | ✅ |
+| GET | `/api/badges` · `/api/badges/:id` | Badges + `obtenu` | US43 | ✅ |
+| GET | `/api/badges/progression` | Animaux débloqués / total | US43 | ✅ |
+| GET · DELETE | `/api/animaux/:id/captures` · `/api/captures/:id` | Voir, supprimer mes photos | US23, US24 | non fait |
+| GET | `/api/profil` | Stats par famille | US33 | non fait |
 | GET · DELETE | `/api/admin/utilisateurs` · `/:id` | Lister, supprimer un profil (e-mail dans `ADMIN_EMAILS`) | US29, US32 | ✅ |
 | POST | `/api/admin/debloquer-tout` | Tout débloquer pour l'admin (démo) | — | ✅ |
 | GET | `/` | Contrôle de santé, sans session | US39 | ✅ |
@@ -123,7 +122,16 @@ Swagger sur `/api/docs` (hors production). Routes `/api/auth/*` fournies par Bet
 
 ## E. Fonctionnements intéressants
 
-_À compléter : seuil de confiance, règles des badges, limite de 5 photos, répartition sur 2 machines._
+| Mécanisme | Comment |
+| --- | --- |
+| Seuil de confiance | Le modèle répond toujours. Sous `RECOGNITION_MIN_SCORE` (0,6), l'API répond « incertain » et ne garde rien |
+| Clé partagée IA ↔ base | Le nom de classe du modèle (`panthera_leo`…) est stocké dans `Animal.cleModele` (US14, US28) |
+| Déblocage sans doublon | `ON CONFLICT` sur `AnimalDebloque` et `TropheeUtilisateur` : deux envois simultanés ne débloquent qu'une fois |
+| Badges | Définis dans `backend/src/badges/trophees.ts` : 1, 2, 3 puis les 5 animaux débloqués ; le premier est donné dans la transaction de capture |
+| Limite de 5 photos | Vérifiée avant l'écriture du fichier ; au-delà, la photo n'est pas gardée |
+| Fichier sûr | Nom généré par le serveur, écriture exclusive (`wx`), fichier effacé si la transaction échoue |
+| Admin sans migration | Rôle donné par la liste `ADMIN_EMAILS` ; l'app n'affiche le bouton Administration que si l'API répond 200 |
+| Une VM par service | L'inférence (CPU) ne ralentit pas l'API ; une VM compromise n'ouvre pas les autres |
 
 ## F. Configuration
 
@@ -142,6 +150,5 @@ _À compléter : seuil de confiance, règles des badges, limite de 5 photos, ré
 
 ## G. Documents utiles
 
-- Cahier des charges : _à compléter (lien)_
 - [Backlog](03-Backlog)
 - Routes du backend : `backend/docs/routes.md`

@@ -10,7 +10,7 @@ Aucun push direct sur `main` ni `dev` : branche `feature/…` puis PR.
 | `main` | PR, **2 relectures**, règles aussi pour les admins, pas de force-push ni de suppression |
 
 - [PR fusionnées](https://github.com/stefantroch/Projet_integration_groupe_66/pulls?q=is%3Apr+is%3Amerged) · exemple : [#134](https://github.com/stefantroch/Projet_integration_groupe_66/pull/134)
-- _À compléter : 1 ou 2 captures d'une PR avec relecture._
+- Relecture visible sur chaque PR (onglet *Files changed* et *Conversation*).
 
 ## CI — US37
 
@@ -44,7 +44,7 @@ flowchart LR
 - Pas de filtre par dossier : un check obligatoire non lancé bloquerait la PR.
 - Ruleset sur `dev` : les 3 checks verts + branche à jour, sinon *Merge* bloqué.
 
-_À compléter : capture d'un pipeline vert et d'une PR bloquée._
+Historique des pipelines : [Actions → Tests CI](https://github.com/stefantroch/Projet_integration_groupe_66/actions/workflows/ci.yml).
 
 ## Build des images — US38
 
@@ -74,9 +74,8 @@ _À compléter : capture d'un pipeline vert et d'une PR bloquée._
 | Build des images à chaque merge sur `main` | GitHub Actions (`build.yml`) + GHCR | US38 |
 | Déploiement en prod | VM Management (`deploy-prod.sh`, toutes les 5 min) | US38 |
 | Scan de sécurité | OWASP ZAP (`owasp_zap.yml`) | — |
-| Mises à jour de dépendances | Dependabot | — |
 | Supervision et alertes | Uptime Kuma + Discord | US39 |
-| Sauvegarde quotidienne | cron + `pg_dump` (VM DB) | US40 |
+| Sauvegarde quotidienne | cron + `pg_dump` (VM DB) | US40 (partielle) |
 | Création du backlog | PowerShell + GitHub CLI | — |
 
 ## Gestion de projet
@@ -86,4 +85,5 @@ _À compléter : capture d'un pipeline vert et d'une PR bloquée._
 | GitHub Projects | Backlog, sprints (Iteration), priorité, points, vues par sprint et par epic |
 | GitHub Issues | US, epics avec sous-issues, relations « bloqué par » |
 | Wiki GitHub | Documentation |
-| _À compléter_ | Communication, suivi du temps |
+| Discord · Teams | Communication, alertes, fichiers et vidéos |
+| Excel (SharePoint) | Suivi des tâches et du temps |

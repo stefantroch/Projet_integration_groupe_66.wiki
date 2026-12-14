@@ -1,10 +1,10 @@
 # 5. Sprints
 
-Sprints de 2 semaines. Vélocité visée : ~40 points par sprint dès le S3.
+Sprints de 2 semaines (3 pour le S3). Vélocité visée : ~40 points par sprint dès le S3. Pas de client réel ([1. Client](01-Client)) : les reviews se font en équipe.
 
 ## Responsables des rapports
 
-Chaque étudiant rédige au moins 3 rapports, sur 3 aspects différents. _À valider en équipe._
+Répartition prévue (chaque étudiant rédige au moins 3 rapports, sur 3 aspects différents). Au S2, la rétro a été rédigée par Stéfan TROCH ; au S3, il a rédigé les quatre rapports. Les rapports de Gildas KOCKEROLS n'ont pas été rendus.
 
 | Sprint | A. Planning | B. Daily | C. Review | D. Rétro |
 | --- | --- | --- | --- | --- |
@@ -18,9 +18,9 @@ Chaque étudiant rédige au moins 3 rapports, sur 3 aspects différents. _À val
 
 | Rôle | S2 | S3 | S4 | S5 | S6 |
 | --- | --- | --- | --- | --- | --- |
-| Product Owner | Stéfan TROCH | Stéfan TROCH | | | |
-| Scrum Master | Stéfan TROCH | Stéfan TROCH | | | |
-| Développement | Les autres membres | Les autres membres | | | |
+| Product Owner | Stéfan TROCH | Stéfan TROCH | Stéfan TROCH | Stéfan TROCH | Stéfan TROCH |
+| Scrum Master | Stéfan TROCH | Stéfan TROCH | Stéfan TROCH | Stéfan TROCH | Stéfan TROCH |
+| Développement | Les autres membres | Les autres membres | Les autres membres | Les autres membres | Les autres membres |
 
 ---
 
@@ -44,13 +44,12 @@ Brainstorming. Trois idées étudiées :
 - **Désaccord :** l'estimation du moteur d'image sans IA. Le doute sur sa faisabilité s'est confirmé pendant le sprint.
 
 ### B. Daily — *Benjamin JUNION*
-- **Outils :** _à compléter (Discord / WhatsApp / Teams)_, GitHub Project, branches et PR.
+- **Outils :** Discord (messages, alertes de supervision), Teams (fichiers, vidéos), GitHub Project, branches et PR.
 - **Rythme :** daily court les jours de cours communs (fait, à faire, blocages) ; message écrit les autres jours.
 - **Blocages :** sessions de travail à plusieurs (surtout le déploiement) plutôt que d'attendre le daily.
 
 ### C. Review — *Grégory LY*
 - **Démo :** dépôt structuré, Docker qui lance tout en une commande, création de compte, liste des espèces, premiers essais de reconnaissance (en avance).
-- **Avis du client :** _à compléter_
 - **Impact :** reconnaissance par un modèle d'IA existant entraîné sur nos données, au lieu d'un moteur maison. EPIC 4 à adapter.
 
 ### D. Rétrospective — *Stéfan TROCH*
@@ -58,9 +57,9 @@ Brainstorming. Trois idées étudiées :
 - **Vélocité :** 17 / 17 (le travail en avance sur l'IA n'est pas compté : US non terminées)
 - **Positif :** toute l'équipe impliquée, fondations en place ; backlog, Project et wiki structurés ; avance sur l'IA, la partie la plus risquée.
 - **Problèmes :**
-  - Hébergement Proxmox plus long que prévu _(à préciser : accès VM, réseau, Docker)_.
+  - Hébergement Proxmox plus long que prévu (accès aux VM, réseau, Docker).
   - Moteur de reconnaissance from scratch irréaliste (délais, compétences). Décision : modèle existant entraîné sur nos photos. Dataset et entraînement déjà faits, reste la doc et l'architecture.
-  - Départ possible de Gildas KOCKEROLS (non confirmé).
+  - Départ possible de Gildas KOCKEROLS ; il n'a finalement pas contribué au projet.
 - **Actions :** baisser la vélocité (~5/6) ; adapter l'EPIC 4 et le cahier des charges ; documenter le déploiement dès qu'il marche.
 - **Équipe :** bonne entraide, surtout sur le déploiement.
 - **Méthodes et outils :** Scrum, planning poker, GitHub (code, issues, Project), wiki, Excel des heures.
@@ -90,7 +89,6 @@ Brainstorming. Trois idées étudiées :
   - FastAPI `/predict` : espèce + score (US19)
   - ResNet18 sur 5 espèces (lion, tigre, girafe, zèbre, éléphant d'Afrique) : **89,05 %** en test (122/137), 86,86 % en validation (US16)
   - CI sur les PR vers `dev` et `main` (US37)
-- **Avis du client :** _à compléter_
 
 | US | Titre | Pts | Résultat |
 | --- | --- | --- | --- |
@@ -135,10 +133,11 @@ Brainstorming. Trois idées étudiées :
 
 ### A. Planning — *Grégory LY*
 - **US :** US28 (3), US14 (2), US11 (5), US20 (5), US22 (3), US45 (3), US04 (5), US49 (5) + reports S3 : US10 (2), US15 (3) → **36 pts**
-- _À compléter_
+- **Priorité :** chemin critique d'abord (US28 → US11 → US20 → US22), comme décidé à la rétro du S3.
+- **Organisation :** chaque US assignée dès le planning ; infra (US45, US04) en parallèle du parcours de capture.
 
 ### B. Daily — *Gildas KOCKEROLS*
-_À compléter_
+Non rendu.
 
 ### C. Review — *Gaspard MUNGUIA COCA*
 - **Date :** 24/11/2026
@@ -151,7 +150,6 @@ _À compléter_
   - Seuil de confiance configurable, 60 % par défaut (`RECOGNITION_MIN_SCORE`)
   - HTTPS via reverse proxy (US04), architecture des 2 machines (US45)
   - Déploiement automatique du serveur de dev après une CI verte, avec sauvegarde SQL et migrations ([#145](https://github.com/stefantroch/Projet_integration_groupe_66/pull/145))
-- **Avis du client :** _à compléter_
 
 | US | Titre | Pts | Résultat |
 | --- | --- | --- | --- |
@@ -179,7 +177,9 @@ _À compléter_
 
 ### D. Rétrospective — *Lucas DESBEEK*
 - **Vélocité :** 36 / **18** (US28, US14, US10, US22, US45, US04), + 16 pts livrés en avance
-- _À compléter_
+- **Positif :** la collection, les fiches et les badges sont arrivés en avance ; HTTPS et architecture des machines en place.
+- **À améliorer :** encore 7 PR fusionnées le dernier jour ; US11 et US12 fusionnées sans critères vérifiés ; `dev` toujours pas fusionné dans `main`.
+- **Actions :** tester sur iPhone avant de fermer une US ; première fusion `dev` → `main` au S5.
 
 ---
 
@@ -189,8 +189,8 @@ _À compléter_
 
 ### A. Planning — *Benjamin JUNION*
 - **US :** US12 (5), US42 (3), US13 (3), US34 (5), US26 (3), US23 (3), US47 (3), US38 (5), US39 (3), US50 (2), US51 (3) → **38 pts**
-- **Reports du S4 :** US11, US15, US20, US49
-- _À compléter_
+- **Reports du S4 :** US11, US15, US20, US49 → charge réelle ~48 pts
+- **Priorité :** finir le parcours de capture (US11, US12, US42, US13), puis la mise en production (US47, US38, US39) ; la borne (US49–51) passe après.
 
 ### B. Daily — *Stéfan TROCH*
 
@@ -208,11 +208,12 @@ _À compléter_
   - Nouvelle DA thème sombre ([#155](https://github.com/stefantroch/Projet_integration_groupe_66/pull/155)), animation de capture ([#157](https://github.com/stefantroch/Projet_integration_groupe_66/pull/157)), images réalistes ([#160](https://github.com/stefantroch/Projet_integration_groupe_66/pull/160)), photos Cloudinary ([#170](https://github.com/stefantroch/Projet_integration_groupe_66/pull/170))
   - Première fusion `dev` → `main` ([#173](https://github.com/stefantroch/Projet_integration_groupe_66/pull/173), 08/12)
 - **Reporté :** US42, US23 au S6 ; borne E10 non commencée.
-- **Avis du client :** _à compléter_
 
 ### D. Rétrospective — *Gaspard MUNGUIA COCA*
 - **Vélocité :** 38 / **27** (US11, US12, US13, US15, US38, US39, US47)
-- _À compléter_
+- **Positif :** parcours complet vérifié, IA sur sa propre VM, déploiement continu et supervision en place, nouvelle DA.
+- **À améliorer :** US42 et US23 reportées ; borne d'enclos jamais commencée ; première fusion `dev` → `main` seulement le 08/12.
+- **Actions S6 :** finir US42, geler le code le 11/12, garder du temps pour la présentation.
 
 ---
 
@@ -221,11 +222,11 @@ _À compléter_
 **Objectif :** app complète, bonus si possible, préparation de la présentation. Gel le vendredi 11/12, répétition le 14, présentation le 15.
 
 ### A. Planning — *Gildas KOCKEROLS*
-- **US :** US24 (2), US08 (3), US43 (3), US33 (3), US36 (5), US40 (5) → **21 pts** + bonus : US44 (5), US48 (5)
-- _À compléter_
+Non rendu. US prévues : US24 (2), US08 (3), US43 (3), US33 (3), US36 (5), US40 (5) → **21 pts** + bonus : US44 (5), US48 (5).
 
 ### B. Daily — *Grégory LY*
-_À compléter_
+- Sprint court (une semaine avant le gel du 11/12) : quiz, espace admin, profil et accessibilité menés en parallèle.
+- Blocages : images des badges absentes en prod ([#181](https://github.com/stefantroch/Projet_integration_groupe_66/pull/181), [#183](https://github.com/stefantroch/Projet_integration_groupe_66/pull/183)) et page web vide ([#188](https://github.com/stefantroch/Projet_integration_groupe_66/pull/188)), corrigés avant le gel.
 
 ### C. Review — *Benjamin JUNION*
 - **Date :** 11/12/2026 (gel du code)
@@ -239,8 +240,8 @@ _À compléter_
   - Correctifs : images des badges ([#181](https://github.com/stefantroch/Projet_integration_groupe_66/pull/181), [#183](https://github.com/stefantroch/Projet_integration_groupe_66/pull/183)), page web vide ([#188](https://github.com/stefantroch/Projet_integration_groupe_66/pull/188))
 - **Pas fait :** US23, US24 (galerie de mes photos), US33 (progression par famille), suppression de son propre compte (US08), borne E10.
 - **Choix :** aucune migration de base après le déploiement : l'admin passe par une liste d'e-mails et les habitats sont définis dans le code.
-- **Avis du client :** _à compléter_
 
 ### D. Rétrospective — *Stéfan TROCH*
 - **Vélocité :** 21 / ~19 (US42 + bonus US35, US29/US32)
-- _À compléter_
+- **Bilan du projet :** MVP livré (photo → IA → déblocage → collection → fiche → badges) avec quiz, admin et accessibilité en plus ; la borne et la galerie de mes photos ne sont pas faites.
+- **Ce qu'on referait :** fusionner plus souvent dans `main`, des PR plus petites et réparties sur le sprint, des tests métier automatisés.

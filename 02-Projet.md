@@ -8,25 +8,28 @@ App mobile (Android, iOS) pour identifier un animal sur photo et collectionner l
 1. Photo prise ou importée depuis la galerie.
 2. L'API l'envoie à notre modèle (ResNet18 entraîné par l'équipe sur des photos iNaturalist).
 3. Score sous le seuil de confiance → conseils pour reprendre la photo.
-4. Nouvel animal → débloqué automatiquement. Déjà débloqué → la photo s'ajoute (5 max, suppression possible).
-5. Fiche éducative (habitat, alimentation, description) et badges.
+4. Nouvel animal → débloqué automatiquement (trophée à la première capture). Déjà débloqué → la photo s'ajoute (5 max par animal).
+5. Fiche éducative (famille, habitat, alimentation, description), habitats, badges et quiz.
 6. Suite possible : zoos partenaires, missions hebdomadaires.
 
-Backend (API NestJS, service IA Python, PostgreSQL) en conteneurs Docker sur 2 machines (Proxmox et Linux). Web app admin en bonus.
+Backend (API NestJS, service IA Python, PostgreSQL) sur Proxmox, une VM par service. Espace administrateur intégré à l'app (bonus livré).
 
-### Maquettes
+### Écrans
 
-_À compléter : maquettes Figma._
+Maquettes Figma au début du projet ; captures des écrans finaux : [20. Vidéos et screenshots](20-Video-screenshots#c-screenshots).
 
 | Écran | Contenu |
 | --- | --- |
-| Accueil | Tuiles Ma collection, Capturer, Profil, Succès |
-| Résultat | « Nouvel animal ! », « Déjà dans ta collection (x/5) » ou limite atteinte, badges gagnés |
-| Échec | Cause, conseils de prise de vue, « Réessayer » |
-| Collection | Grille numérotée, débloqués en couleur, autres en silhouette, compteur |
-| Fiche animal | Image, noms, famille, habitat, alimentation, description, mes photos (x/5) |
-| Profil | Pseudo, progression par famille, déconnexion, suppression du compte |
-| Succès | Badges obtenus et à gagner |
+| Accueil | Tuiles Ma collection, Capturer, Habitat, Succès, Quiz ; bouton Profil |
+| Capture | Prendre une photo ou importer une image, aperçu, « Reconnaître » |
+| Résultat | « Nouvel animal ! » (avec trophée), « Déjà dans ta collection », limite de 5 photos atteinte |
+| Échec | « Photo trop incertaine », reprendre une photo plus nette |
+| Collection | Grille numérotée, débloqués en couleur, compteur « x / 5 » |
+| Fiche animal | Photo, nom, famille, habitat, alimentation, description |
+| Habitats | Savane, forêt tropicale… avec la progression de chaque habitat |
+| Succès | Progression et badges obtenus ou à débloquer |
+| Quiz | Questions sur les animaux, explication, lecture audio, mode daltonien |
+| Profil | Pseudo, mot de passe, accessibilité, Administration (admin), déconnexion |
 
 ```mermaid
 flowchart LR
@@ -61,12 +64,12 @@ flowchart LR
 | Type | Contrainte |
 | --- | --- |
 | Technique | Modèle entraîné et hébergé par l'équipe, backend Docker |
-| Hébergement | 2 machines administrées par l'équipe (Proxmox, Linux), HTTPS avec nom de domaine |
-| Plateformes | Android 10+, iOS 16+, pas de publication sur les stores |
+| Hébergement | Proxmox administré par l'équipe, une VM par service, HTTPS avec nom de domaine |
+| Plateformes | Android 10+, iOS 16+ et web, pas de publication sur les stores |
 | Temps | 6 étudiants, présentation le 15 décembre 2026 |
 | Budget | Nul : outils gratuits, pas d'API d'IA payante |
 | Utilisateur | Identification en 3 actions max, résultat en moins de 5 s |
-| Légale | GDPR : photos traitées sur nos serveurs, suppression à la demande |
+| Légale | GDPR : photos traitées sur nos serveurs, suppression du compte |
 
 ## D. DB
 
@@ -132,7 +135,7 @@ erDiagram
         int idCapture PK
         int idUtilisateur FK "cascade"
         int idAnimal FK
-        text cheminPhoto "chemin du fichier sur le disque"
+        text cheminPhoto "nom du fichier sur le volume photos"
         float8 score "confiance de l'IA, 0 à 1"
         timestamptz dateCapture
     }
@@ -148,4 +151,12 @@ erDiagram
         int idTrophee PK,FK
         timestamptz dateObtention
     }
+    Image {
+        int idImage PK
+        text cle UK "ex. animal-lion"
+        text typeMime
+        bytes contenu
+    }
 ```
+
+`Image` contient les illustrations de l'app (fiches, accueil, habitats), servies par `GET /api/images/:cle`. Elle n'est liée à aucune autre table.

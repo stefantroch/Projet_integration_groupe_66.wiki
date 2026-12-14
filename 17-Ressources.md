@@ -22,14 +22,18 @@
 | [iNaturalist](https://www.inaturalist.org) | Photos (Creative Commons, licence à vérifier par photo) |
 | [Wikimedia Commons](https://commons.wikimedia.org) | Photos et illustrations |
 | [Wikipédia](https://fr.wikipedia.org) | Contenu des fiches (CC BY-SA, à citer) |
-| [Liste rouge UICN](https://www.iucnredlist.org) | Statut de conservation |
+| [Cloudinary](https://cloudinary.com) | Hébergement des illustrations de l'app |
 
-_À compléter : tutoriels, vidéos, articles._
+## Vidéo
+
+| Ressource | Pour |
+| --- | --- |
+| [C'est pas sorcier](https://youtu.be/bME-UKM5MU4) | Contexte, utilisée dans le PowerPoint de présentation |
 
 ## Contenu généré par IA
 
 | Outil | Date | Généré | Utilisation |
 | --- | --- | --- | --- |
-| ChatGPT | _À compléter_ | Première liste d'epics et d'US | Base de départ, retravaillée |
+| ChatGPT | Oct. 2026 | Première liste d'epics et d'US | Base de départ, retravaillée |
 | Claude (Anthropic) | 12–14 oct. 2026 | Cahier des charges, epics et US, estimations, priorités, planning, script d'import du backlog, premier jet du wiki | Relu, corrigé et adapté par l'équipe |
-| _À compléter_ | | Code, documentation… | |
+| Claude (Anthropic) | Nov.–déc. 2026 | Aide au code et à la relecture, mise à jour finale du wiki | Relu et vérifié par l'équipe |

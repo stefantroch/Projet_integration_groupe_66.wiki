@@ -1,9 +1,8 @@
 # 15. À mettre en avant
 
-_À compléter en fin de projet : captures, chiffres, extraits de code._
-
-1. **Notre propre modèle de reconnaissance.** Dataset iNaturalist sous licence libre, transfer learning ResNet18, seuil de confiance. Chiffres : précision, fausses acceptations, temps de réponse ([9. Testing](09-Testing)).
-2. **Multi-services sur 2 machines.** App, API NestJS et IA Python en conteneurs séparés, sur Proxmox et Linux.
-3. **DevOps sur notre infra.** Du commit au déploiement sans intervention, avec supervision et sauvegardes testées.
-4. **Gestion de projet outillée.** GitHub Projects, epics et sous-issues, tâches par couche, planning poker, backlog révisé quand la techno a changé.
-5. **Vie privée dès la conception.** GPS retiré avant l'envoi, photos traitées chez nous, suppression du compte et des photos.
+1. **Notre propre modèle de reconnaissance.** Dataset iNaturalist sous licence libre, transfer learning ResNet18, **89,05 %** de bonnes réponses en test, seuil de confiance à 0,6 ([9. Testing](09-Testing#évaluation-du-modèle)).
+2. **Une VM par service.** App, API NestJS, IA Python et base séparées sur Proxmox, 2 pare-feu pfSense et 4 réseaux ([8. Architecture](08-Architecture)).
+3. **DevOps sur notre infra.** CI à 3 jobs, images GHCR signées, déploiement automatique avec retour arrière, supervision Uptime Kuma, scan OWASP ZAP quotidien ([12. DevOps](12-DevOps-CICD)).
+4. **Gestion de projet outillée.** GitHub Projects, epics et sous-issues, planning poker, backlog révisé quand la techno a changé ([3. Backlog](03-Backlog)).
+5. **Accessibilité et vie privée.** Mode daltonien, lecture audio, animations réduites ; GPS retiré avant l'envoi, photos traitées chez nous ([14. RSE](14-RSE), [13. GDPR](13-GDPR)).
+6. **L'app elle-même.** Collection, fiches, habitats, succès et quiz ([20. Screenshots](20-Video-screenshots#c-screenshots)).

@@ -57,3 +57,39 @@ US trop petite : en combiner deux. Tâche technique possible à la place d'une U
 | 6. Tests | Lint et `tsc` en CI ; tests manuels Android, iPhone et web : permission refusée, annulation, photo prise |
 
 **Autres contributions de Benjamin** : refonte graphique thème sombre ([#155](https://github.com/stefantroch/Projet_integration_groupe_66/pull/155)), animation de capture ([#157](https://github.com/stefantroch/Projet_integration_groupe_66/pull/157)), page Habitats, photos sur Cloudinary ([#170](https://github.com/stefantroch/Projet_integration_groupe_66/pull/170)), trophée à la première capture ([#175](https://github.com/stefantroch/Projet_integration_groupe_66/pull/175)), espace administrateur ([#179](https://github.com/stefantroch/Projet_integration_groupe_66/pull/179)), modification du profil ([#180](https://github.com/stefantroch/Projet_integration_groupe_66/pull/180)), quiz accessible (texte Vrai/Faux, couleurs daltoniens, lecture audio — [#187](https://github.com/stefantroch/Projet_integration_groupe_66/pull/187)).
+
+---
+
+## Grégory LY — US19 : Service de reconnaissance (FastAPI)
+
+> *En tant que backend, je veux un service qui reçoit une image et renvoie l'espèce reconnue afin de débloquer l'animal.*
+> E4 · 3 pts · S3 · couches ia, infra · issue [#88](https://github.com/stefantroch/Projet_integration_groupe_66/issues/88)
+
+- **Technique :** `ai-recognition/src/api.py` : `POST /predict` charge l'image, la passe au ResNet18 et renvoie le top 3 `{ species, score }` ; `GET /health` indique si le modèle est chargé. Image Docker `capturama-recognition`, modèle monté hors image.
+- **Tests :** la CI vérifie que l'API se charge ; évaluation du modèle avec `evaluate.py` ([9. Testing](09-Testing#évaluation-du-modèle)).
+
+---
+
+## Gaspard MUNGUIA COCA — US02 : Environnement local Docker Compose
+
+> *En tant que développeur, je veux lancer tout le projet en une commande afin d'avoir le même environnement que les autres.*
+> E1 · 5 pts · S2 · couche infra · issue [#71](https://github.com/stefantroch/Projet_integration_groupe_66/issues/71)
+
+- **Technique :** `compose.dev.yml` lance 4 services : `postgres`, `backend`, `frontend` (Expo) et `recognition` (modèle monté en lecture seule depuis `ai-recognition/checkpoints/`).
+- **Utilisation :** [16. Installation](16-Manuel-installation).
+
+---
+
+## Lucas DESBEEK — US33, US34, US36 : Badges
+
+> *En tant qu'explorateur, je veux gagner des badges en complétant ma collection afin de rester motivé.*
+> E8 · S4 · couches front, back · issues [#104](https://github.com/stefantroch/Projet_integration_groupe_66/issues/104), [#106](https://github.com/stefantroch/Projet_integration_groupe_66/issues/106)
+
+- **Technique :** badges définis dans `backend/src/badges/trophees.ts` (1, 2, 3 puis 5 animaux), routes `GET /api/badges` et `/api/badges/progression`, écran `succes.tsx`.
+- **Non fait :** la progression par famille (US33) ; seule la progression globale est affichée.
+
+---
+
+## Gildas KOCKEROLS
+
+Non rendu.
