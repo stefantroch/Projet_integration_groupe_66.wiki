@@ -9,11 +9,9 @@ Chaque étudiant réalise **seul** une US (ou deux combinées) propre au projet,
 | Stéfan TROCH | US37 — CI sur les pull requests | [#107](https://github.com/stefantroch/Projet_integration_groupe_66/issues/107) · PR [#134](https://github.com/stefantroch/Projet_integration_groupe_66/pull/134) | [Teams](https://ephec.sharepoint.com/:v:/r/sites/2026T3042Projetdintgration-G6-Animaux/Documents%20partages/US-37-Perso-Stefan-TrochV2.mp4?d=w50fac24095af4afaaf3b32d72acf5dea&csf=1&web=1&e=CckCMU) |
 | Benjamin JUNION | US09 — Prendre une photo | [#78](https://github.com/stefantroch/Projet_integration_groupe_66/issues/78) · PR [#118](https://github.com/stefantroch/Projet_integration_groupe_66/pull/118) | [YouTube](https://youtu.be/ASc909gQAn4) |
 | Grégory LY | US19 — Service de reconnaissance (FastAPI) | [#88](https://github.com/stefantroch/Projet_integration_groupe_66/issues/88) | [Teams](https://ephec.sharepoint.com/:v:/r/sites/2026T3042Projetdintgration-G6-Animaux/Documents%20partages/Enregistrement%20de%20l%E2%80%99e%CC%81cran%202026-11-08%20a%CC%80%2016.00.01.mov?d=wcfd6ca7b4f644b58b19214afd5596df7&csf=1&web=1&e=SwkE5H) |
-| Gildas KOCKEROLS | _À compléter_ | | |
+| Gildas KOCKEROLS | Non rendu | | Non rendu |
 | Gaspard MUNGUIA COCA | US02 — Environnement local Docker Compose | [#71](https://github.com/stefantroch/Projet_integration_groupe_66/issues/71) | |
 | Lucas DESBEEK | US33, US34, US36 — Badges | [#104](https://github.com/stefantroch/Projet_integration_groupe_66/issues/104) · [#106](https://github.com/stefantroch/Projet_integration_groupe_66/issues/106) | |
-
-**US non prises (pour Gildas si besoin) :** US22 + US26 (collection et fiche), US11 + US12 (identifier et débloquer), US38 (déploiement continu), US45 + US47 (architecture des VM).
 
 ## Contenu de la vidéo (dans l'ordre)
 

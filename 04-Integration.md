@@ -66,13 +66,14 @@ Dev et prod ont **chacune leur base** : un compte créé sur l'une n'existe pas 
 
 | Aspect | Ce qui doit fonctionner ensemble | Cours |
 | --- | --- | --- |
-| App ↔ API | Photos, session, résultats, mobile et web | Développement mobile, développement web _(intitulés à préciser)_ |
-| API ↔ IA | TypeScript et Python sur 2 VM, contrat JSON | Programmation backend, architecture logicielle |
-| Reconnaissance d'images | Dataset sous licence, transfer learning, seuil | Intelligence artificielle |
-| Données | Modèle relationnel (Prisma), transactions, règles des badges | Bases de données |
-| Infrastructure | Proxmox, pfSense, VLAN, Traefik, HTTPS, DNS, SSH | Systèmes et réseaux, virtualisation |
-| CI/CD | Tests automatiques, images Docker, déploiement | DevOps |
-| Sécurité | Authentification, rôles, cloisonnement, scans | Sécurité |
-| GDPR | Données minimales, rien envoyé à un tiers, suppression | Droit |
-| Accessibilité, sobriété | Mode daltonien, lecture audio, animations réduites | RSE |
-| Organisation | Scrum à 6, backlog, planning poker | Gestion de projet |
+| App ↔ API | Photos, session, résultats, mobile et web | Développement web |
+| API ↔ IA | TypeScript et Python sur 2 VM, contrat JSON | Développement web, Administration système et réseaux |
+| Reconnaissance d'images | Traitement de l'image, transfer learning, seuil de confiance | Signaux III |
+| Données | Modèle relationnel (Prisma), transactions, règles des badges | Développement web |
+| Infrastructure | Proxmox, pfSense, VLAN, Traefik, HTTPS, DNS, SSH | Administration système et réseaux |
+| CI/CD | Tests automatiques, images Docker, déploiement | Administration système et réseaux |
+| Sécurité | Authentification, rôles, cloisonnement, pare-feu, scans | Sécurité des réseaux |
+| GDPR | Données minimales, rien envoyé à un tiers, suppression | Déontologie et RSE |
+| Accessibilité, sobriété | Mode daltonien, lecture audio, animations réduites | Déontologie et RSE |
+| Organisation | Scrum à 6, backlog, planning poker, sprints | Gestion de projet avancée |
+| Présentation | Vidéos, wiki, démo finale | Communication |
