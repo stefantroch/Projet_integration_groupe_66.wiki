@@ -12,7 +12,10 @@
 | Lucas DESBEEK | Frontend, UI/UX |
 
 **Nom :** Capturama
-**Idée :** un jeu de collection éducatif. On photographie (ou importe) un animal, notre modèle d'IA reconnaît l'espèce, l'animal se débloque avec sa fiche (5 photos max par animal) et des badges. Cible à terme : les zoos.
+
+**Idée :** un jeu de collection éducatif. On photographie (ou importe) un animal, notre modèle d'IA reconnaît l'espèce, l'animal se débloque avec sa fiche (5 photos max par animal) et des badges. 
+
+**Cible à terme :** les zoos.
 
 ## Liens
 
