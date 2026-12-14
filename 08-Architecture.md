@@ -62,6 +62,16 @@ Toutes les VM : SSH sur le port 1234, depuis la Management uniquement.
 
 Tout le reste est refusé. La DB et l'IA ne sont jamais exposées sur Internet.
 
+### Schémas détaillés
+
+**Schéma 3 — Flux de l'application.** La flèche part de celui qui ouvre la connexion (1–10 = matrice des flux applicatifs).
+
+<img src="images/schema-3-flux-application.webp" width="900" alt="Schéma 3 : flux de l'application">
+
+**Schéma 4 — Administration et supervision.** Sondes Uptime Kuma, déploiement et alertes Discord depuis la VM Management, accès distant par Tailscale (11–18 = matrice de gestion).
+
+<img src="images/schema-4-administration-supervision.webp" width="900" alt="Schéma 4 : administration et supervision">
+
 **Pourquoi :** une VM compromise ne donne pas accès aux autres (pare-feu entre chaque réseau), l'inférence (CPU) ne ralentit pas l'API, la supervision tourne hors des VM surveillées.
 
 ## B. Parcours d'une capture

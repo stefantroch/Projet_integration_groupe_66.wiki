@@ -69,6 +69,8 @@ Premier déploiement complet : 08/12/2026 (commit `6feed71`).
 
 ## Supervision (US39)
 
+Vue d'ensemble des flux de gestion : [schéma 4](08-Architecture#schémas-détaillés).
+
 Uptime Kuma sur la VM Management (port 3001 en local, accès par tunnel SSH). Alerte Discord après 3 échecs (environ 3 min).
 
 | Sonde | Cible |
