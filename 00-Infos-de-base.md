@@ -25,4 +25,3 @@
 | C. Application | [Web app](https://capturama.gregly.ovh/home) |
 | D. Gestionnaire de sources | [GitHub](https://github.com/stefantroch/Projet_integration_groupe_66) |
 | E. Gestionnaire de tâches | [GitHub Project](https://github.com/users/stefantroch/projects/3/views/1) |
-| F. Gestionnaire de temps | N/A |
