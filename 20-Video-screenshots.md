@@ -2,7 +2,7 @@
 
 ## A. Vidéo de présentation
 
-Pas de vidéo commune de présentation du projet : la démo se fait en direct lors de la présentation.
+Pas de vidéo commune de présentation du projet.
 
 **Vidéo utilisée dans le PowerPoint** (contexte, *C'est pas sorcier*) : [YouTube](https://youtu.be/bME-UKM5MU4)
 
