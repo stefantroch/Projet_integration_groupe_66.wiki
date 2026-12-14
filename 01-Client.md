@@ -9,19 +9,17 @@ Pas de clients réels mais possibilité d'adapter le produits pour un zoo
 | Type | Qui | Besoin |
 | --- | --- | --- |
 | **Explorateur** | Familles, promeneurs, randonneurs, élèves | Identifier vite un animal, garder une trace, apprendre |
-| **Administrateur** | Équipe ou client | Tenir à jour fiches, badges et comptes |
+| **Enfants** | Équipe ou client | Tenir à jour fiches, badges et comptes |
 
-**Personas**
+**Personnes**
 - **Léa, 34 ans, maman de deux enfants.** Balades en forêt le week-end. Veut une réponse en quelques secondes et une app qui motive ses enfants à observer.
 - **Marc, 58 ans, randonneur.** Photographie beaucoup. Veut identifier ses photos depuis sa galerie une fois rentré.
 
-## C. Réunions avec le client
+- **Valentine, 14 ans, étudiante en secondaire. ** Balade au zoo et capture les animaux afin de 
 
-| Date | Durée | Présents | Objet | Compte rendu |
-| --- | --- | --- | --- | --- |
-| _À compléter_ | | | | |
 
-**Questions à poser :**
+
+**Questions à se poser :**
 1. Public prioritaire : enfants, familles, passionnés ?
 2. Quelles espèces (région, nombre) ?
 3. Usage hors connexion nécessaire ?
