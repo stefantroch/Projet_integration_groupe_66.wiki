@@ -76,6 +76,7 @@ E6 « Fiches éducatives » est fusionné dans E5.
 | US42 | Animal déjà découvert : ajouter ma photo (5 max) | E3 | front, back | 3 | S6 | [#125](https://github.com/stefantroch/Projet_integration_groupe_66/issues/125) (`PHOTOS_MAX_PAR_ANIMAL` dans `photos.service.ts`) |
 | US35 | Quiz (facile, difficile, accessible) | E8 | front | 5 | S6 | PR [#178](https://github.com/stefantroch/Projet_integration_groupe_66/pull/178), [#182](https://github.com/stefantroch/Projet_integration_groupe_66/pull/182), [#187](https://github.com/stefantroch/Projet_integration_groupe_66/pull/187) |
 | US29 + US32 | Espace admin : liste et suppression des profils | E7 | front, back | 8 | S6 | PR [#179](https://github.com/stefantroch/Projet_integration_groupe_66/pull/179) |
+| US30 | Gérer les fiches espèces (vue admin) | E7 | front | 5 | S6 | [#100](https://github.com/stefantroch/Projet_integration_groupe_66/issues/100) — écran conçu, pas encore relié à l'API |
 
 **Travail livré hors US** (S5–S6) : refonte graphique thème sombre ([#155](https://github.com/stefantroch/Projet_integration_groupe_66/pull/155)), animation de capture ([#157](https://github.com/stefantroch/Projet_integration_groupe_66/pull/157)), page Habitats ([#146](https://github.com/stefantroch/Projet_integration_groupe_66/pull/146)), photos sur Cloudinary ([#170](https://github.com/stefantroch/Projet_integration_groupe_66/pull/170)), trophée à la première capture ([#175](https://github.com/stefantroch/Projet_integration_groupe_66/pull/175)), bouton retour sur la capture ([#176](https://github.com/stefantroch/Projet_integration_groupe_66/pull/176)), modification du pseudo et du mot de passe ([#180](https://github.com/stefantroch/Projet_integration_groupe_66/pull/180), partie de US08), accessibilité et sobriété numérique ([#185](https://github.com/stefantroch/Projet_integration_groupe_66/pull/185)), scan OWASP ZAP en CI ([#165](https://github.com/stefantroch/Projet_integration_groupe_66/issues/165)).
 
@@ -90,7 +91,7 @@ E6 « Fiches éducatives » est fusionné dans E5.
 | US20 | Évaluer le modèle, fixer le seuil | 5 | Partiel | Seuil de 60 % en place et configurable, rapport d'évaluation à écrire |
 | US40 | Sauvegardes et restauration | 5 | Partiel | `pg_dump` chaque nuit et avant chaque déploiement (14 jours en prod, 7 en dev) ; restauration non testée |
 | US49–51 | Borne d'enclos (E10) | 10 | Non fait | Priorité donnée au MVP et aux VM |
-| US07, US25, US30, US44, US48 | Bonus | — | Non fait | Si le temps le permettait |
+| US07, US25, US44, US48 | Bonus | — | Non fait | Si le temps le permettait |
 
 **Vélocité (points des US fermées)** : S2 17 · S3 13 · S4 18 (+16 en avance) · S5 27 · S6 ~19 (dont bonus). Après un S3 difficile (abandon d'OpenCV), l'équipe a rattrapé l'essentiel du MVP en S4–S5.
 
