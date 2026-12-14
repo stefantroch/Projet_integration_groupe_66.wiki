@@ -22,7 +22,7 @@
 | | Lien |
 | --- | --- |
 | B. Résumé des activités | [Excel](https://ephec.sharepoint.com/:x:/r/sites/2026T3042Projetdintgration-G6-Animaux/_layouts/15/Doc.aspx?action=edit&sourcedoc=%7B20a5bdbf-9722-4165-9d2f-5beae64456cd%7D&wdExp=TEAMS-TREATMENT&web=1) |
-| C. Application | App mobile : pas encore dispo · Web app admin : pas encore dispo |
+| C. Application | [Web app](https://capturama.gregly.ovh/home) |
 | D. Gestionnaire de sources | [GitHub](https://github.com/stefantroch/Projet_integration_groupe_66) |
 | E. Gestionnaire de tâches | [GitHub Project](https://github.com/users/stefantroch/projects/3/views/1) |
 | F. Gestionnaire de temps | N/A |
