@@ -55,7 +55,6 @@ flowchart LR
 | Identification | IA Google | IA | **Modèle entraîné et hébergé par l'équipe** |
 | Données envoyées à un tiers | Oui | Oui | **Non** |
 
-_À compléter : sourcer ce tableau._
 
 ## C. Contraintes
 
