@@ -202,10 +202,17 @@ _À compléter_
 - Déploiement en cours.
 
 ### C. Review — *Lucas DESBEEK*
-_À compléter_
+- **Livré :**
+  - Parcours complet vérifié : photo → IA → déblocage ou « déjà vu » ou échec (US11, US12, US13), dataset finalisé (US15)
+  - IA sur sa propre VM (US47), déploiement continu dev et prod (US38, PR [#168](https://github.com/stefantroch/Projet_integration_groupe_66/pull/168)), supervision Uptime Kuma (US39, PR [#162](https://github.com/stefantroch/Projet_integration_groupe_66/pull/162))
+  - Nouvelle DA thème sombre ([#155](https://github.com/stefantroch/Projet_integration_groupe_66/pull/155)), animation de capture ([#157](https://github.com/stefantroch/Projet_integration_groupe_66/pull/157)), images réalistes ([#160](https://github.com/stefantroch/Projet_integration_groupe_66/pull/160)), photos Cloudinary ([#170](https://github.com/stefantroch/Projet_integration_groupe_66/pull/170))
+  - Première fusion `dev` → `main` ([#173](https://github.com/stefantroch/Projet_integration_groupe_66/pull/173), 08/12)
+- **Reporté :** US42, US23 au S6 ; borne E10 non commencée.
+- **Avis du client :** _à compléter_
 
 ### D. Rétrospective — *Gaspard MUNGUIA COCA*
-- **Vélocité :** 38 / _à compléter_
+- **Vélocité :** 38 / **27** (US11, US12, US13, US15, US38, US39, US47)
+- _À compléter_
 
 ---
 
@@ -221,7 +228,19 @@ _À compléter_
 _À compléter_
 
 ### C. Review — *Benjamin JUNION*
-_À compléter_
+- **Date :** 11/12/2026 (gel du code)
+- **Livré :**
+  - Limite de 5 photos par animal (US42)
+  - Trophée « Explorateur débutant » à la première capture ([#175](https://github.com/stefantroch/Projet_integration_groupe_66/pull/175)), bouton retour sur la capture ([#176](https://github.com/stefantroch/Projet_integration_groupe_66/pull/176))
+  - **Quiz** facile et difficile ([#178](https://github.com/stefantroch/Projet_integration_groupe_66/pull/178), [#182](https://github.com/stefantroch/Projet_integration_groupe_66/pull/182)), rendu accessible : « Vrai » / « Faux » écrit, couleurs pour daltoniens, lecture audio ([#187](https://github.com/stefantroch/Projet_integration_groupe_66/pull/187))
+  - **Espace administrateur** : liste et suppression des profils, tout débloquer pour la démo ([#179](https://github.com/stefantroch/Projet_integration_groupe_66/pull/179))
+  - **Profil** : changer de pseudo et de mot de passe ([#180](https://github.com/stefantroch/Projet_integration_groupe_66/pull/180))
+  - Accessibilité (mode daltonien, animations réduites, WCAG) et sobriété numérique ([#185](https://github.com/stefantroch/Projet_integration_groupe_66/pull/185))
+  - Correctifs : images des badges ([#181](https://github.com/stefantroch/Projet_integration_groupe_66/pull/181), [#183](https://github.com/stefantroch/Projet_integration_groupe_66/pull/183)), page web vide ([#188](https://github.com/stefantroch/Projet_integration_groupe_66/pull/188))
+- **Pas fait :** US23, US24 (galerie de mes photos), US33 (progression par famille), suppression de son propre compte (US08), borne E10.
+- **Choix :** aucune migration de base après le déploiement : l'admin passe par une liste d'e-mails et les habitats sont définis dans le code.
+- **Avis du client :** _à compléter_
 
 ### D. Rétrospective — *Stéfan TROCH*
-- **Vélocité :** 21 / _à compléter_
+- **Vélocité :** 21 / ~19 (US42 + bonus US35, US29/US32)
+- _À compléter_

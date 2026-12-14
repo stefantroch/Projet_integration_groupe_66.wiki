@@ -3,7 +3,7 @@
 App mobile (Android, iOS) : on photographie un animal, **notre modèle d'IA** le reconnaît, il se débloque dans la collection avec sa fiche et des badges. Cible à terme : les zoos.
 
 **Équipe :** Stéfan TROCH · Benjamin JUNION · Grégory LY · Gildas KOCKEROLS · Gaspard MUNGUIA COCA · Lucas DESBEEK
-**Présentation finale :** mardi 15 décembre 2026
+**Présentation finale :** mardi 15 décembre 2026 · **État :** MVP livré, code gelé le 11/12 ([backlog](03-Backlog))
 
 | # | Page | # | Page |
 | --- | --- | --- | --- |

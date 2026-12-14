@@ -91,7 +91,7 @@ sequenceDiagram
 
 **Reconnaissance :** ResNet18 pré-entraîné sur ImageNet, affiné sur nos photos iNaturalist (US15, US16). Il renvoie une probabilité par espèce et répond toujours quelque chose, d'où le **seuil de confiance** côté back (US20). Classifieur d'images, pas un LLM.
 
-**Erreurs :** `400` fichier refusé, `503` IA indisponible, `504` IA trop lente. Aucune photo enregistrée en cas d'échec. Limite de 5 photos par animal : à faire (US42).
+**Erreurs :** `400` fichier refusé, `503` IA indisponible, `504` IA trop lente. Aucune photo enregistrée en cas d'échec. Limite de 5 photos par animal (US42) : au-delà, la photo n'est pas gardée.
 
 ## C. Base de données
 
@@ -115,6 +115,8 @@ Swagger sur `/api/docs` (hors production). Routes `/api/auth/*` fournies par Bet
 | GET | `/api/badges` | Badges + `obtenu` | US43 | ✅ |
 | GET | `/api/profil` | Stats par famille | US33 | |
 | POST · PATCH | `/api/admin/badges` | Configurer les badges (admin) | US36 | |
+| GET · DELETE | `/api/admin/utilisateurs` · `/:id` | Lister, supprimer un profil (e-mail dans `ADMIN_EMAILS`) | US29, US32 | ✅ |
+| POST | `/api/admin/debloquer-tout` | Tout débloquer pour l'admin (démo) | — | ✅ |
 | GET | `/` | Contrôle de santé, sans session | US39 | ✅ |
 | POST | `/predict` *(IA, interne)* | Top 3 pour une image | US19 | ✅ |
 | GET | `/health` *(IA)* | Modèle chargé ou non | US19 | ✅ |
