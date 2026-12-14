@@ -10,8 +10,8 @@ Chaque étudiant réalise **seul** une US (ou deux combinées) propre au projet,
 | Benjamin JUNION | US09 — Prendre une photo | [#78](https://github.com/stefantroch/Projet_integration_groupe_66/issues/78) · PR [#118](https://github.com/stefantroch/Projet_integration_groupe_66/pull/118) | [YouTube](https://youtu.be/ASc909gQAn4) |
 | Grégory LY | US19 — Service de reconnaissance (FastAPI) | [#88](https://github.com/stefantroch/Projet_integration_groupe_66/issues/88) | [Teams](https://ephec.sharepoint.com/:v:/r/sites/2026T3042Projetdintgration-G6-Animaux/Documents%20partages/Enregistrement%20de%20l%E2%80%99e%CC%81cran%202026-11-08%20a%CC%80%2016.00.01.mov?d=wcfd6ca7b4f644b58b19214afd5596df7&csf=1&web=1&e=SwkE5H) |
 | Gildas KOCKEROLS | Non rendu | | Non rendu |
-| Gaspard MUNGUIA COCA | US02 — Environnement local Docker Compose | [#71](https://github.com/stefantroch/Projet_integration_groupe_66/issues/71) | |
-| Lucas DESBEEK | US33, US34, US36 — Badges | [#104](https://github.com/stefantroch/Projet_integration_groupe_66/issues/104) · [#106](https://github.com/stefantroch/Projet_integration_groupe_66/issues/106) | |
+| Gaspard MUNGUIA COCA | US02 — Environnement local Docker Compose | [#71](https://github.com/stefantroch/Projet_integration_groupe_66/issues/71) | [Teams](https://ephec.sharepoint.com/:v:/r/sites/2026T3042Projetdintgration-G6-Animaux/Documents%20partages/2026-11-10%2010-46-00.mp4?d=w9c93726aee1a44fca39a90c2ffe27b53&csf=1&web=1&e=eo78y6) |
+| Lucas DESBEEK | US33, US34, US36 — Badges | [#104](https://github.com/stefantroch/Projet_integration_groupe_66/issues/104) · [#106](https://github.com/stefantroch/Projet_integration_groupe_66/issues/106) | [Teams](https://ephec.sharepoint.com/:v:/r/sites/2026T3042Projetdintgration-G6-Animaux/Documents%20partages/Vid%C3%A9os%20US%20personnelles/US_perso_DesbeekLucas.mp4?d=wc1b52151ad8f428f9ecc13790e548422&csf=1&web=1&e=mUtF5X) |
 
 ## Contenu de la vidéo (dans l'ordre)
 
