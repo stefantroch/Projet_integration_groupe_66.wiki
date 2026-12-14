@@ -2,7 +2,7 @@
 
 ## A. Description du client
 
-_À compléter : qui (enseignant, partenaire, client fictif), activité, attentes, interlocuteur._
+Pas de clients réels mais possibilité d'adapter le produits pour un zoo
 
 ## B. Utilisateurs cibles
 
